@@ -1,0 +1,87 @@
+name: wise 2.0 出包（触发上游 Build 并收包）
+
+# 放在 fork 的 .github/workflows/ 下。
+# 真正的 Chromium 编译由 Aerium 自带的 Build workflow 完成（可自动续跑）；
+# 本 workflow 只负责触发、等待、收集 APK，不重复实现编译流程。
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: '构建分支'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  dispatch-and-collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 探测上游 Build workflow
+        id: find
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          # 排除本 workflow，避免触发自身造成循环
+          WF_ID=$(gh workflow list --json name,id,state --jq \
+            '.[] | select(.name | test("^Build$"; "i")) | select(.state == "active") | .id' \
+            | head -1)
+          if [ -z "$WF_ID" ]; then
+            echo "✗ 未找到 active 的 Build workflow；请先在 Actions 页启用" >&2
+            gh workflow list
+            exit 1
+          fi
+          echo "id=$WF_ID" >> "$GITHUB_OUTPUT"
+          echo "找到 Build workflow id: $WF_ID"
+
+      - name: 触发编译
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REF: ${{ inputs.ref }}
+        run: gh workflow run "${{ steps.find.outputs.id }}" --ref "$REF"
+
+      - name: 等待并下载产物
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 20
+          RUN_ID=$(gh run list --workflow "${{ steps.find.outputs.id }}" \
+                    --limit 1 --json databaseId --jq '.[0].databaseId')
+          echo "run id: $RUN_ID"
+          # 上游 Build 会自动续跑，这里只做长轮询观察者，不取消云端任务
+          for i in $(seq 1 180); do
+            S=$(gh run view "$RUN_ID" --json status,conclusion \
+                 --jq '.status + "/" + (.conclusion // "")')
+            echo "[$i] $S"
+            case "$S" in
+              completed/*) break ;;
+            esac
+            sleep 60
+          done
+          gh run view "$RUN_ID" --json status,conclusion,url
+          mkdir -p out
+          gh run download "$RUN_ID" -D out || true
+          APK=$(find out -type f -name '*arm64*.apk' | head -1)
+          [ -z "$APK" ] && APK=$(find out -type f -name '*.apk' | head -1)
+          if [ -z "$APK" ]; then
+            echo "✗ 没拿到 APK，检查上游 Build 的日志与 artifact 名称" >&2
+            find out -type f | head -30
+            exit 1
+          fi
+          cp "$APK" wise-browser.apk
+          ls -lh wise-browser.apk
+
+      - name: 上传 wise-browser.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: wise-browser-apk
+          path: wise-browser.apk
+          retention-days: 7

@@ -1,145 +1,102 @@
-<div align="center">
+# wise浏览器 2.0 · 路线 A 改造脚手架（Aerium 基座）
 
-<img src="https://aeriumbrowser.com/brand/product_logo_256.png" width="110" alt="Aerium">
+把现有 GeckoView 版 wise浏览器 迁到 **Aerium**（`aerium-browser/aerium-browser-core`，GPLv3，Chromium 160.0.8195.84），保留 wise 的原生 UI 与功能，换来 **Chrome Web Store 扩展可用**（篡改猴、uBlock Origin Lite 等）。
 
-# Aerium
+## 先看清两件事
 
-**The Android browser that runs Chrome extensions.**
+**1. 这个包里没有 APK，也不可能有。**
+Chromium Android 官方要求 x86_64 Linux 主机、≥8GB RAM、≥100GB 磁盘；Aerium 官方 release 的 arm64 APK 是 **177MB**。Termux 手机编不了，本沙盒也不具备条件。出包必须在 **GitHub Actions**（Aerium 自带可续跑的 Build workflow）或 x86_64 云主机上完成。
 
-uBlock Origin Lite and Chrome Web Store extensions, on current Chromium.
+**2. Termux 的角色变了**：从「编译机」变成「遥控器」——编辑代码 → 触发 workflow → 拉 artifact → 安装 → 抓日志。本包 `termux/` 就是这条链。
 
-<a href="https://github.com/aerium-browser/aerium-browser-core/releases/latest"><img src="https://raw.githubusercontent.com/aerium-browser/aerium-browser-core/badges/aerium.svg" height="22" alt="Aerium version"></a>
-<a href="https://github.com/aerium-browser/aerium-browser-core/releases"><img src="https://raw.githubusercontent.com/aerium-browser/aerium-browser-core/badges/downloads.svg" height="22" alt="Downloads"></a>
-<a href="https://chromiumdash.appspot.com/releases?platform=Android"><img src="https://raw.githubusercontent.com/aerium-browser/aerium-browser-core/badges/chromium.svg" height="22" alt="Latest Chromium"></a>
-<a href="https://github.com/aerium-browser/aerium-browser-core/stargazers"><img src="https://raw.githubusercontent.com/aerium-browser/aerium-browser-core/badges/stars.svg" height="22" alt="Stars"></a>
-<a href="LICENSE"><img src="https://raw.githubusercontent.com/aerium-browser/aerium-browser-core/badges/license.svg" height="22" alt="License"></a>
-<a href="#checked-on-every-release"><img src="https://raw.githubusercontent.com/aerium-browser/aerium-browser-core/badges/exodus.svg" height="22" alt="Exodus Privacy trackers"></a>
-<a href="https://aeriumbrowser.com/virustotal/"><img src="https://raw.githubusercontent.com/aerium-browser/aerium-browser-core/badges/virustotal.svg" height="22" alt="VirusTotal"></a>
+## 最短路径（今天就能验证值不值得换）
 
-<a href="https://play.google.com/store/apps/details?id=com.aeriumbrowser.android"><img src="badges/google-play.png" height="56" alt="Get it on Google Play"></a>&nbsp;
-<a href="https://dl.aeriumbrowser.com/aerium/latest.apk"><img src="badges/download-apk.svg" height="56" alt="Download the APK"></a>&nbsp;
-<a href="https://aeriumbrowser.com"><img src="badges/website.svg" height="56" alt="Visit the website"></a>
+别急着改代码，先确认扩展在你网络下真能用：
 
-<a href="https://alternativeto.net/software/aerium-browser/about/?utm_source=badge&utm_medium=referral"><img src="https://alternativeto.net/static/badges/badge-compact-color.svg" height="48" alt="Aerium on AlternativeTo"></a>
-
-<br>
-
-<img src="screenshots/extensions.webp" width="160" alt="Desktop extensions on your phone">&nbsp;
-<img src="screenshots/tabs.webp" width="160" alt="Tabs on top, like on a computer">&nbsp;
-<img src="screenshots/toolbar.webp" width="160" alt="Build your own toolbar">&nbsp;
-<img src="screenshots/settings-guard.webp" width="160" alt="Privacy in one tap with Aerium Guard">
-
-</div>
-
-<br>
-
-## Why Aerium
-
-Aerium is built straight from Chromium's own source, not on top of Vanadium, another browser or a fork. Nothing sits in between, so when a new Chromium version comes out, Aerium moves to it right away instead of waiting for another project to catch up first. That keeps Aerium on the same Chromium version as Chrome itself.
-
-## Aerium Vault
-
-A free password manager from the same team. It keeps your passwords, passkeys and two-factor codes on your own devices, with no account. Get it for Android, Windows, Linux, macOS and your browser at [vault.aeriumbrowser.com](https://vault.aeriumbrowser.com). Vault Sync, an optional add-on that keeps your devices in step, costs [$5 for one year](https://vault.aeriumbrowser.com/sync/), with no auto-renewal.
-
-Vault uses quantum-safe encryption, with the latest quantum encryption updates applied as of December 2026. The app never connects to the internet, on your phone or your computer. The Android app doesn't even declare the internet permission in its manifest, and neither does the Mac app in its entitlements. On Linux, the part that holds your vault locks itself out of the network, and the Windows app has no code for connecting. Only Vault Sync, a separate app, goes online, and it connects to four places only: your own devices on your local Wi-Fi, your own server if you set one up, vault.aeriumbrowser.com to check the license and dl.aeriumbrowser.com to keep both apps up to date.
-
-We don't recommend the password managers built into browsers. They often open together with your computer, so malware that gets in can read every saved password at once. Aerium Vault is more like a closed box: a separate app with its own lock and quantum-safe encryption.
-
-Vault is closed source, which makes copycats and modified versions harder. That isn't what protects your passwords, though. The encryption does, and we've published [how it works](https://vault.aeriumbrowser.com/security/). You can also [check for yourself](https://vault.aeriumbrowser.com/#check) that the app never goes online. We never recommend installing modified apps, because whoever changes one can easily hide malware in it. Buying Vault Sync helps us protect people's privacy, and it supports the Aerium browser project too.
-
-## Compared with other browsers
-
-| | **Aerium** | Brave | Vivaldi | Cromite | Chrome |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Chrome Web Store extensions | ✓ | ✗ | Partly | Flag only | ✗ |
-| Fingerprint protection | ✓ | ✓ | ✗ | Partly | ✗ |
-| No Google services or telemetry | ✓ | Usage stats | Own services | ✓ | ✗ |
-| Nothing extra bundled | ✓ | ✗ | ✗ | ✓ | ✗ |
-| Private tabs with per site rules | ✓ | ✗ | ✗ | ✗ | ✗ |
-
-<sub>As of November 2026. These browsers change often, so check their own documentation.</sub>
-
-**Extensions.** Install from the Chrome Web Store, or a `.crx` from GitHub. Open any extension from the toolbar, choose which ones also run in Aerogel, and their popups fit the screen.
-
-**Privacy.** Aerium Guard modes in one tap, a different fingerprint every session in Privacy mode, Global Privacy Control on every request, tracking parameters stripped from links, redirect trackers and AMP skipped, cookie banners rejected when you ask, stricter site isolation, and Google's background services switched off.
-
-**Aerogel.** Private tabs with their own window, per site rules for what gets deleted, and links from other apps can open there by default.
-
-**Yours to customize.** Address bar on top or bottom, a toolbar you build button by button with an optional second row, your own menu order, desktop style tabs, true black dark mode, alternate app icons and a home screen widget in three sizes.
-
-**Made for daily use.** Search shortcuts for your favorite sites, an address bar that always shows the site name in full, sleeping tabs to save battery, a mobile data saver, a video player made for phones, backup and restore with your extensions, and an update check that never installs anything without asking.
-
-## Install
-
-### Google Play
-
-Aerium is available on [Google Play](https://play.google.com/store/apps/details?id=com.aeriumbrowser.android). Updates arrive automatically through the Play Store.
-
-### APK
-
-[Download the latest APK](https://dl.aeriumbrowser.com/aerium/latest.apk), or pick one from the [releases page](https://github.com/aerium-browser/aerium-browser-core/releases). They are the same ones Google Play delivers, so the two can update each other. New versions reach Google Play first.
-
-Check the signing certificate's SHA-256 fingerprint, for example with [AppVerifier](https://github.com/soupslurpr/AppVerifier).
-
-On Android 16 and older:
-
-```
-BD:ED:28:12:DF:1D:31:54:C0:1A:E7:13:89:D4:52:D9:21:00:02:00:D4:66:C1:90:4D:9A:DF:A8:45:68:5D:D4
+```bash
+cd ~
+cp ~/storage/downloads/wise2-aerium-overlay.zip ~/wise2.zip
+unzip -o wise2.zip
+cd wise2-aerium-overlay/termux
+bash setup.sh              # 装 gh、登录 GitHub、fork 仓库
+bash verify-apk.sh         # 下官方 arm64 APK 装上，验证篡改猴
 ```
 
-On Android 17 and newer there are two, one classical and one post-quantum:
+`verify-apk.sh` 会下载 Aerium 官方 `aerium-160.0.8195.84-arm64-v8a.apk` 并用 `termux-open` 安装。装上后：首次启动选 uBlock Origin Lite → 打开 Chrome Web Store（Aerium 会自动切成桌面布局）→ 装篡改猴 → 装一个 `.user.js` → 开网页看是否注入。
 
-```
-FC:20:0D:57:1C:59:12:E3:8D:02:A2:CB:82:21:F3:2C:F4:79:34:20:2E:61:2D:CA:76:B5:1E:07:3C:FB:27:4B
-DF:97:B4:42:2A:8E:3B:D4:88:BA:31:C3:29:4A:25:91:BA:74:BC:1F:DF:CB:34:D0:AC:03:B8:81:56:69:3A:4D
-```
+**这一步若篡改猴能正常装脚本，路线 A 成立**；若 CWS 在你网络下连不上，先解决网络再谈改造。
 
-### Checked on every release
+## 正式出包流程
 
-When a release is published, a [workflow](.github/workflows/checks.yml) downloads its APK and checks it in the open:
-
-- [Exodus Privacy](https://exodus-privacy.eu.org) scans it for trackers
-- [VirusTotal](https://www.virustotal.com) scans it with dozens of antivirus engines
-- the results, the APK's SHA-256 checksum and a link to the run are added to the release notes
-
-### First start
-
-Pick uBlock Origin Lite during setup, or add any extension from the Chrome Web Store. The store opens in its desktop layout by itself.
-
-## How it's built
-
-This repository is the open core: Chromium plus every engine change Aerium makes.
-
-The patches go onto Chromium's own source from `chromium.googlesource.com`, pinned in [`chromium.pin`](chromium.pin). No other browser sits in between, so a new Chromium release never waits on anyone else.
-
-```
-patches/     Chromium edits, one feature per patch
-defaults/    every changed default in one table
-api/         the interface the app is built on
-bridge/      its engine side
-build.sh     fetch, patch, compile
+```bash
+cd ~/wise2-aerium-overlay/termux
+bash push-overlay.sh       # 把脚手架推进 fork（含编排 workflow）
+bash build.sh              # 触发 Build → 轮询 → 下载 → 安装
 ```
 
-Fork it and run the **Build** workflow, it builds on GitHub runners and resumes on its own. Or run `./build.sh` on Linux.
+`push-overlay.sh` 浅克隆 fork 到 `~/wise2-fork`，只**新增** wise 自己的目录与 `wise-build.yml`，不覆盖上游任何文件。
+`build.sh` 用 workflow **ID** 触发与查询，自动 `gh workflow enable` 被禁用的 workflow（fork 继承的 workflow 常处于 disabled），长轮询后 `gh run download` 找 arm64 APK → 改名 `wise-browser.apk` → `termux-open` 安装。首次全量编译可能很久且会**自动续跑**，中途 Ctrl+C 不会取消云端任务。
 
-## What's next
+若 `build.sh` 提示「没找到 Build workflow」或自动启用失败，去 fork 的 **Actions** 页点「启用工作流」，再重跑。
 
-Aerium already does what we set out to build. From here the work goes into keeping it fast, stable and on the newest Chromium security updates, and into bringing it to more platforms. We don't take feature requests.
+## 品牌与 UI 改造（一键，带审计）
 
-**Why no feature requests?** Chromium isn't just an ordinary app. It's closer to an operating system: tens of millions of lines of code, about as many as the whole Linux kernel, that run whatever a website sends to your phone. New security holes are found all the time, so it needs security updates very often, and those have to reach you quickly. Every extra feature has to be carried over, tested and repaired with each of those updates, which slows them down. Keeping Aerium focused is what keeps it up to date.
+```bash
+cd ~/wise2-aerium-overlay/termux
+bash customize.sh          # 只审计，列出会被改的文件
+bash customize.sh --apply  # 确认后执行替换 + UI 拷贝 + push
+```
 
-**Solid, not popular.** We don't run advertising campaigns, and we won't. We aren't trying to make Aerium the most popular browser. We want it to be the most solid one, and that's where all our work goes.
+`customize.sh` 在 `~/wise2-fork` 里跑 `brand/apply-brand.sh`、`ui/copy-ui.sh`、图标替换、补丁可用性验证，最后提交推送。审计模式不改任何文件。
 
-## Found a bug?
+## 品牌与 UI 改造（fork 里做）
 
-Write to [support@aeriumbrowser.com](mailto:support@aeriumbrowser.com) with your Aerium version, your phone and Android version, and the steps to repeat it. If it also happens in Chrome, please report it to [Chromium](https://issues.chromium.org/issues) instead.
+把本包 `brand/`、`config/`、`ui/` 三个目录推到 fork 仓库根目录，然后：
 
-To send us encrypted email, use our [public PGP key](https://keys.openpgp.org/vks/v1/by-fingerprint/03FB25668A192F56881E1685BCE33214E28D61DA). Its fingerprint is `03FB 2566 8A19 2F56 881E 1685 BCE3 3214 E28D 61DA`.
+```bash
+# 在 fork 的 checkout 里
+bash brand/apply-brand.sh            # 先 dry-run 列出所有替换命中
+bash brand/apply-brand.sh --apply    # 确认无误后真正改
+bash ui/copy-ui.sh                   # 拷入零依赖 UI 类与 drawable
+```
 
-### Official channels
+`apply-brand.sh` 默认**只审计不修改**，因为 Aerium 的 `NOTICE` 明确写了：
 
-Aerium is only published on GitHub, at [aeriumbrowser.com](https://aeriumbrowser.com) and on Google Play. We don't run ads and have no official accounts on any social networks. Posts elsewhere come from users, not from us. Download Aerium only from these sources.
+> package `com.aeriumbrowser.android`；Aerium 名称与 logo 是商标。
 
-## License
+所以换包名、换应用名、换图标是**必须做的**，不是可选美化。脚本按 `wise.env` 里的变量替换，并输出命中文件清单供核对。
 
-[GPLv3](LICENSE). Chromium keeps its BSD license. The Aerium name and logo are trademarks of Aerium Browser, see [NOTICE](NOTICE). Security reports go through [SECURITY.md](SECURITY.md).
+## 目录说明
+
+| 路径 | 作用 |
+|---|---|
+| `brand/wise.env` | 包名 / 应用名 / 版本 / 签名别名等品牌变量 |
+| `brand/apply-brand.sh` | 在 Aerium checkout 里审计并执行品牌替换 |
+| `config/args.gn.wise` | GN 参数追加片段（保守，不整份覆盖） |
+| `config/defaults-wise.json` | 期望覆盖的默认项（Google 引擎、主页等） |
+| `patches/README.md` | 自定义补丁命名与放置规范 |
+| `ui/REUSE.md` | 21 个现有 Java 类的逐类复用判定 |
+| `ui/WiseEngineBridge.java` | 需要 fork 侧实现的引擎适配接口骨架 |
+| `ui/copy-ui.sh` | 拷贝零依赖 UI 类与 res |
+| `.github/workflows/wise-build.yml` | Actions 侧「触发 Build + 收包」编排 |
+| `termux/push-overlay.sh` | 浅克隆 fork 并推入脚手架 |
+| `termux/customize.sh` | 品牌/UI 一键改造（带 --apply 确认） |
+| `termux/*` | 手机侧一键脚本 |
+| `LICENSE-NOTICE.md` | GPLv3 义务与商标改名要求 |
+| `checklist.md` | 逐项验收清单 |
+
+## 改造的真实工作量
+
+现有工程 21 个 Java 类里 **15 个完全不依赖 `org.mozilla.geckoview`**（约 3800 行）：主页、标签总览、玻璃 Dock、Edge 卡片、面板、规则编辑器、下载中心、配置、UI 令牌等，可作为 UI 模块大体复用。
+
+必须重写的是「会话与内核」这一层：`MainActivity`(1735 行)、`ExtensionManager`(693 行)、`ExtensionPopup`、`WisePromptDelegate`、`AdBlockBridge`、`BrowserTab`、`GeckoPrefs` —— 它们全绑在 `GeckoRuntime`/`GeckoSession`/`WebExtensionController` 上，Chromium 侧没有等价 AAR 接口。详见 `ui/REUSE.md` 与 `ui/WiseEngineBridge.java`。
+
+**坦白边界**：本沙盒无法读取 Aerium `api/`、`bridge/` 的完整源码内容，因此 `WiseEngineBridge.java` 给的是**接口契约与接线规范**，具体 adapter 实现要在 fork 里对照其 `api/` 完成；`args.gn.wise` 不臆造构建 flag，只给官方已确定的项与追加方式。这不是"已经改好的 2.0"，是一套能直接开工、且不会把 fork 改坏的脚手架。
+
+## 已知代价
+
+- GPLv3 衍生义务：分发 APK 必须提供对应源码；Chromium 部分仍为 BSD
+- 名称与 logo 不能用 Aerium，商标限制见 `NOTICE`
+- 篡改猴在 Chromium 侧是 MV3 + `userScripts`，Chrome 138+ 需手动打开「Allow User Scripts」；脚本猫这类 MV2 扩展不保证能用
+- Chromium 升级节奏绑定 Aerium 的 `chromium.pin`
+- 现有 Via 式广告拦截规则可作为规则源保留，但拦截通道要改接 fork 的扩展/内置过滤器

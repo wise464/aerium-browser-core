@@ -1,0 +1,21 @@
+# wise浏览器 2.0 · GN 参数追加片段
+#
+# 用法：不要整份覆盖上游的 args.gn！Aerium 根目录的 args.gn 与其
+# patches/、defaults/、api/、bridge/ 是配套的，整份替换会破坏扩展补丁。
+# 正确做法：在 fork 的 args.gn 末尾**追加**本文件中确认要用的行，
+# 或写进 build 脚本的 GN 参数生成环节。
+#
+# 下面只列 Chromium 官方 Android 构建文档已确定的两项（来源见 README 调研 [25]）：
+target_os = "android"
+target_cpu = "arm64"
+#
+# 其余参数（is_official_build、is_debug、ffe 相关开关、扩展相关 GN flag、
+# chrome_public_apk_target 等）**不在本文件臆造**：
+#   - 以 fork 的 args.gn 现值为准
+#   - 扩展开关由 Aerium 的 patches/ + defaults/ 提供，不要自己加 flag
+#   - 需要改包名/应用名时，优先走 brand/apply-brand.sh 与 fork 的
+#     AndroidManifest / GN package 变量，而不是在 args.gn 里堆参数
+#
+# 自签名出包（fork 侧按需启用，具体签名配置随 Aerium build.sh）：
+#   is_official_build = true 会要求 official 构建条件，普通 fork 用其
+#   默认签名流程即可；发布版请自备 keystore 并替换官方证书。
