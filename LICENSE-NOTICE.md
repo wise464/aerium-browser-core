@@ -22,6 +22,8 @@ Aerium 仓库的 `NOTICE` 明确写有包名 `com.aeriumbrowser.android`，且 *
 
 `brand/apply-brand.sh` 处理文本替换；图标用现有工程 `res/mipmap-*/ic_launcher.png`（你之前给的收集图标）覆盖即可，正好一举两得。
 
+core flavor 的 APK 目前仍沿用 `com.aeriumbrowser.android` 包名与 Aerium 标签（这是 `build.sh` 在 `AERIUM_UI_DIR` 非空时的校验项，core 下该校验跳过）。正式发布前需在 `args.gn` / manifest 层一并改掉，并保留自己的签名证书。
+
 ## 与现有工程的关系
 
 现有 GeckoView 版 wise浏览器 是你自己的代码，不受 GPLv3 约束；但把它拷进 aerium fork 的 `api/` 后，整体分发按 GPLv3 走。若希望 UI 层保持独立许可，可拆成单独仓库 + 构建时拉取，代价是 CI 多一步。

@@ -57,7 +57,7 @@ jobs:
                     --limit 1 --json databaseId --jq '.[0].databaseId')
           echo "run id: $RUN_ID"
           # 上游 Build 会自动续跑，这里只做长轮询观察者，不取消云端任务
-          for i in $(seq 1 180); do
+          for i in $(seq 1 300); do
             S=$(gh run view "$RUN_ID" --json status,conclusion \
                  --jq '.status + "/" + (.conclusion // "")')
             echo "[$i] $S"

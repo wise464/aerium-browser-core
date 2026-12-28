@@ -26,11 +26,37 @@ bash verify-apk.sh         # 下官方 arm64 APK 装上，验证篡改猴
 
 **这一步若篡改猴能正常装脚本，路线 A 成立**；若 CWS 在你网络下连不上，先解决网络再谈改造。
 
+## ⚠ 必做修正：fork 里的 Build 默认是 full flavor
+
+读了 Aerium 的 `.github/workflows/build.yml` 后发现一个先前调研没覆盖的坑：**默认 `AERIUM_FLAVOR: full`**，每个 stage 都会执行
+
+```yaml
+- name: Check out the Aerium layer
+  uses: actions/checkout@v5
+  with:
+    repository: aerium-browser/aerium-browser-ui
+    ssh-key: ${{ secrets.AERIUM_UI_KEY }}
+```
+
+`aerium-browser/aerium-browser-ui` 是**私有仓（公开访问 404）**，fork 也没有 `AERIUM_UI_KEY`。于是每个 `build-N` job 都在这一步报 `Not Found - https://docs.github.com/rest/repos/...`，而 job 带 `continue-on-error: true`，整条 24 段链会一路空转，**编译根本没启动**。此外 `lib.sh` 的 `set_keys()` 还要 `LOCAL_TEST_JKS` / `STORE_TEST_JKS` 才能签名。
+
+修复脚本一键切到 **core flavor**（只用开源仓自带的 `patches/`、`api/`、`bridge/`、`defaults/`）：
+
+```bash
+cd ~/wise2-aerium-overlay/termux
+bash fix-core-build.sh
+```
+
+它做四件事：把 `AERIUM_FLAVOR` 改成 `core`、清空 `AERIUM_UI_DIR`（私有 UI 检出步骤自然跳过）、`AERIUM_APK_BASE` 改成 `wise`、用 `keytool` 生成自签名 keystore 并写入那两个 secret；最后提交推送、取消旧的失败 run。core 成功时产物在 artifact **`aerium-android-arm64`**，文件名 `wise-<版本>-arm64.apk`。
+
+**代价要说清**：core 没有 Aerium 那套私有 Java UI 层（工具栏、扩展管理界面等），出来的是带引擎补丁的 Chromium APK；`api/`、`bridge/`、`defaults/` 和扩展补丁仍在。扩展能否直接装、UI 是否要接 wise 自己的壳，以第一包实测为准。GPLv3 义务不变。
+
 ## 正式出包流程
 
 ```bash
 cd ~/wise2-aerium-overlay/termux
 bash push-overlay.sh       # 把脚手架推进 fork（含编排 workflow）
+bash fix-core-build.sh     # 必做：切 core flavor + 自签名 secret
 bash build.sh              # 触发 Build → 轮询 → 下载 → 安装
 ```
 
@@ -38,6 +64,14 @@ bash build.sh              # 触发 Build → 轮询 → 下载 → 安装
 `build.sh` 用 workflow **ID** 触发与查询，自动 `gh workflow enable` 被禁用的 workflow（fork 继承的 workflow 常处于 disabled），长轮询后 `gh run download` 找 arm64 APK → 改名 `wise-browser.apk` → `termux-open` 安装。首次全量编译可能很久且会**自动续跑**，中途 Ctrl+C 不会取消云端任务。
 
 若 `build.sh` 提示「没找到 Build workflow」或自动启用失败，去 fork 的 **Actions** 页点「启用工作流」，再重跑。
+
+首次全量 Chromium 编译往往超过轮询上限（GitHub 托管 runner 单 job 最多 6 小时，Aerium 会自动续跑）。**编译不会因手机端轮询结束而取消**，等云端跑完后：
+
+```bash
+bash collect.sh            # 只收包，不重新触发编译
+```
+
+网页进度：`https://github.com/<你的用户名>/aerium-browser-core/actions`，左侧选 **Build** 看真实编译日志；`gh run view <run-id> --log` 也可看日志。
 
 ## 品牌与 UI 改造（一键，带审计）
 
@@ -80,7 +114,9 @@ bash ui/copy-ui.sh                   # 拷入零依赖 UI 类与 drawable
 | `ui/copy-ui.sh` | 拷贝零依赖 UI 类与 res |
 | `.github/workflows/wise-build.yml` | Actions 侧「触发 Build + 收包」编排 |
 | `termux/push-overlay.sh` | 浅克隆 fork 并推入脚手架 |
+| `termux/fix-core-build.sh` | 切 core flavor、自备签名、写 secrets |
 | `termux/customize.sh` | 品牌/UI 一键改造（带 --apply 确认） |
+| `termux/collect.sh` | 编译跑完后只收包，不重新触发 |
 | `termux/*` | 手机侧一键脚本 |
 | `LICENSE-NOTICE.md` | GPLv3 义务与商标改名要求 |
 | `checklist.md` | 逐项验收清单 |

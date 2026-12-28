@@ -13,7 +13,10 @@
 - [ ] `bash termux/setup.sh` 完成 gh 登录与 fork
 - [ ] `bash termux/push-overlay.sh` 把脚手架与编排 workflow 推入 fork
 - [ ] fork 的 Actions 页确认 Build workflow 为 active（build.sh 会尝试自动启用）
-- [ ] `bash termux/build.sh` 拿到 `wise-browser.apk` 并安装
+- [ ] **`bash termux/fix-core-build.sh`**（full flavor 依赖私有 UI 仓，必切 core）
+- [ ] 确认没有 `Not Found - https://docs.github.com/rest/repos/...` 的 stage 红叉
+- [ ] `bash termux/build.sh` 触发编译；超时未收到包时 `bash termux/collect.sh` 收包
+- [ ] 拿到 `wise-browser.apk` 并安装
 - [ ] APK 架构是 arm64-v8a，版本与 `chromium.pin` 一致
 
 ## 阶段 2 · 品牌
