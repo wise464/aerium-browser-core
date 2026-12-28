@@ -1,27 +1,27 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 declare_args() {
-  aerium_ui_java = ""
+  wise_ui_java = ""
 }
 
-aerium_bridge_java_sources = [
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/ActionsImpl.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/Aerium.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/AeriumPrefs.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/AeriumUi.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/BrowsingDataImpl.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/CoreImpl.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/CoreService.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/ExtensionsImpl.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/InlineSurface.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/MenuSurface.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/NavigationImpl.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/PrefsImpl.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/SettingsImpl.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/SitesImpl.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/SurfaceDialog.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/SurfaceFragment.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/TabsImpl.java",
-  "//aerium/bridge/java/src/com/aeriumbrowser/android/bridge/WebAppsImpl.java",
+wise_bridge_java_sources = [
+  "//wise/bridge/java/src/com.wise.browser/bridge/ActionsImpl.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/WISE.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/WISEPrefs.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/WISEUi.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/BrowsingDataImpl.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/CoreImpl.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/CoreService.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/ExtensionsImpl.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/InlineSurface.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/MenuSurface.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/NavigationImpl.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/PrefsImpl.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/SettingsImpl.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/SitesImpl.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/SurfaceDialog.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/SurfaceFragment.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/TabsImpl.java",
+  "//wise/bridge/java/src/com.wise.browser/bridge/WebAppsImpl.java",
 ]

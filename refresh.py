@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 import argparse
@@ -12,7 +12,7 @@ import tempfile
 import time
 
 SKIP = ('*.grd', '*.grdp', '*.xtb')
-MANIFEST = '.aerium-created'
+MANIFEST = '.wise-created'
 
 
 def patch_files(dirs):
@@ -88,7 +88,7 @@ def save(args):
         if os.path.isfile(src):
             put(src, os.path.join(args.cache, path))
             n += 1
-    print(f'[aerium] pristine copies kept: {n}')
+    print(f'[wise] pristine copies kept: {n}')
 
 
 def git_env(tmp):
@@ -117,7 +117,7 @@ def fetch_upstream(src, paths, targets):
     if not paths:
         return got
     version = tree_version(src)
-    tmp = tempfile.mkdtemp(prefix='aerium-pristine-')
+    tmp = tempfile.mkdtemp(prefix='wise-pristine-')
     try:
         env = git_env(tmp)
         subprocess.run(['git', 'init', '-q'], cwd=tmp, check=True, env=env)
@@ -154,12 +154,12 @@ def fetch_upstream(src, paths, targets):
 
 def rebuild(args, missing, extra, tmp):
     if not args.base:
-        print('[aerium] FATAL: no pristine copies and no base patches', file=sys.stderr)
+        print('[wise] FATAL: no pristine copies and no base patches', file=sys.stderr)
         sys.exit(1)
     base = patch_files(args.base)
     bseen, _ = touched(base)
     bset = set(bseen)
-    tb = tempfile.mkdtemp(prefix='aerium-base-')
+    tb = tempfile.mkdtemp(prefix='wise-base-')
     try:
         for path in bseen:
             if skipped(path, extra):
@@ -176,17 +176,17 @@ def rebuild(args, missing, extra, tmp):
             r = subprocess.run(['git', 'apply', '--check', '--whitespace=nowarn', *includes, p],
                                cwd=tb, capture_output=True, text=True, env=git_env(tb))
             if r.returncode:
-                print(f'[aerium] FATAL: {os.path.basename(p)} did not reverse', file=sys.stderr)
+                print(f'[wise] FATAL: {os.path.basename(p)} did not reverse', file=sys.stderr)
                 sys.exit(1)
-            print(f'[aerium] {os.path.basename(p)} is new to this tree')
+            print(f'[wise] {os.path.basename(p)} is new to this tree')
         for path in missing:
             orig = os.path.join(tb, path) if path in bset else os.path.join(args.src, path)
             if not os.path.isfile(orig):
-                print('[aerium] FATAL: a pristine file could not be rebuilt', file=sys.stderr)
+                print('[wise] FATAL: a pristine file could not be rebuilt', file=sys.stderr)
                 sys.exit(1)
             put(orig, os.path.join(tmp, path))
             put(orig, os.path.join(args.cache, path))
-        print(f'[aerium] pristine copies rebuilt: {len(missing)}')
+        print(f'[wise] pristine copies rebuilt: {len(missing)}')
     finally:
         shutil.rmtree(tb, ignore_errors=True)
 
@@ -197,7 +197,7 @@ def refresh(args):
     extra = set(args.skip or [])
     work = [p for p in seen if not skipped(p, extra)]
     need = [p for p in work if p not in created]
-    tmp = tempfile.mkdtemp(prefix='aerium-refresh-')
+    tmp = tempfile.mkdtemp(prefix='wise-refresh-')
     try:
         missing = []
         for path in need:
@@ -209,7 +209,7 @@ def refresh(args):
         if missing:
             got = fetch_upstream(args.src, missing, [tmp, args.cache])
             if got:
-                print(f'[aerium] pristine copies fetched: {len(got)}')
+                print(f'[wise] pristine copies fetched: {len(got)}')
             missing = [p for p in missing if p not in got]
         if missing:
             rebuild(args, missing, extra, tmp)
@@ -219,17 +219,17 @@ def refresh(args):
             r = subprocess.run(['git', 'apply', '--whitespace=nowarn', *excludes, p],
                                cwd=tmp, capture_output=True, text=True, env=env)
             if r.returncode:
-                print(f'[aerium] FATAL: {os.path.basename(p)} did not refresh', file=sys.stderr)
+                print(f'[wise] FATAL: {os.path.basename(p)} did not refresh', file=sys.stderr)
                 sys.exit(1)
         for path in need:
             new = os.path.join(tmp, path)
             cached = os.path.join(args.cache, path)
             if os.path.isfile(new) and same(new, cached):
-                print('[aerium] FATAL: patches were not applied during refresh', file=sys.stderr)
+                print('[wise] FATAL: patches were not applied during refresh', file=sys.stderr)
                 sys.exit(1)
         for path in work:
             if path in created and not os.path.isfile(os.path.join(tmp, path)):
-                print('[aerium] FATAL: patches were not applied during refresh', file=sys.stderr)
+                print('[wise] FATAL: patches were not applied during refresh', file=sys.stderr)
                 sys.exit(1)
         n = 0
         for path in work:
@@ -238,7 +238,7 @@ def refresh(args):
             if os.path.isfile(new) and not same(new, cur):
                 put(new, cur)
                 n += 1
-        print(f'[aerium] patched files refreshed: {n} of {len(work)}')
+        print(f'[wise] patched files refreshed: {n} of {len(work)}')
         current = set(seen)
         restored = 0
         for root, _, names in os.walk(args.cache):
@@ -251,7 +251,7 @@ def refresh(args):
                 if os.path.isfile(cur) and not same(cached, cur):
                     put(cached, cur)
                     restored += 1
-        print(f'[aerium] files no longer patched restored: {restored}')
+        print(f'[wise] files no longer patched restored: {restored}')
         previous = read_manifest(args.cache)
         for base in args.base or []:
             previous |= touched(patch_files([base]))[1]
@@ -264,7 +264,7 @@ def refresh(args):
                 os.remove(cur)
                 removed += 1
         write_manifest(args.cache, created)
-        print(f'[aerium] files no longer created removed: {removed}')
+        print(f'[wise] files no longer created removed: {removed}')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -283,7 +283,7 @@ def git(args, cwd, **kw):
 
 
 def fatal(message):
-    print(f'[aerium] FATAL: {message}', file=sys.stderr)
+    print(f'[wise] FATAL: {message}', file=sys.stderr)
     sys.exit(1)
 
 
@@ -302,7 +302,7 @@ def git_read(args, cwd, env, out=None):
         if r.returncode == 0:
             return '' if out else r.stdout.decode('utf-8', errors='replace')
         error = r.stderr.decode('utf-8', errors='replace').strip()
-        print(f'[aerium] git {args[0]} failed, attempt {attempt + 1}: {error[-800:]}',
+        print(f'[wise] git {args[0]} failed, attempt {attempt + 1}: {error[-800:]}',
               file=sys.stderr)
     fatal(f'git {" ".join(args[:3])} kept failing: {error.splitlines()[-1] if error else ""}')
 
@@ -455,9 +455,9 @@ def run_hooks(src, deps_text, moved):
 def upstream(args):
     current = tree_version(args.src)
     if current == args.version:
-        print(f'[aerium] tree is at {current}')
+        print(f'[wise] tree is at {current}')
         return
-    tmp = tempfile.mkdtemp(prefix='aerium-upstream-')
+    tmp = tempfile.mkdtemp(prefix='wise-upstream-')
     try:
         env = git_env(tmp)
         git(['init', '-q'], tmp, env=env)
@@ -479,7 +479,7 @@ def upstream(args):
             if fetched:
                 break
         if not fetched:
-            print('[aerium] FATAL: upstream tags could not be fetched', file=sys.stderr)
+            print('[wise] FATAL: upstream tags could not be fetched', file=sys.stderr)
             sys.exit(1)
         raw = git_read(['diff', '--raw', '--no-abbrev', '--no-renames', current, args.version],
                        tmp, env).splitlines()
@@ -534,7 +534,7 @@ def upstream(args):
                     if m and m.group(1) in todo:
                         failed.add(m.group(1))
                 if not failed:
-                    print('[aerium] FATAL: upstream changes did not apply', file=sys.stderr)
+                    print('[wise] FATAL: upstream changes did not apply', file=sys.stderr)
                     print(r.stderr[-2000:], file=sys.stderr)
                     sys.exit(1)
                 for path in sorted(failed):
@@ -550,14 +550,14 @@ def upstream(args):
             else:
                 fatal('upstream changes did not apply')
         if replaced:
-            with open(os.path.join(args.src, 'out', 'aerium-upstream-replaced.txt'), 'a',
+            with open(os.path.join(args.src, 'out', 'wise-upstream-replaced.txt'), 'a',
                       encoding='utf-8') as f:
                 f.write(''.join(p + '\n' for p in replaced))
-            print(f'[aerium] {len(replaced)} locally changed files taken from {args.version}')
+            print(f'[wise] {len(replaced)} locally changed files taken from {args.version}')
         if tree_version(args.src) != args.version and 'chrome/VERSION' not in cache:
-            print('[aerium] FATAL: the tree is not at the pinned version', file=sys.stderr)
+            print('[wise] FATAL: the tree is not at the pinned version', file=sys.stderr)
             sys.exit(1)
-        print(f'[aerium] tree moved from {current} to {args.version}: '
+        print(f'[wise] tree moved from {current} to {args.version}: '
               f'{len(tree)} files, {len(cache)} pristine copies, {len(moves)} dependencies, '
               f'{hooks} hooks')
     finally:
@@ -573,7 +573,7 @@ def copy(args):
             if not same(src, dst):
                 put(src, dst)
                 n += 1
-    print(f'[aerium] {args.label} refreshed: {n}')
+    print(f'[wise] {args.label} refreshed: {n}')
 
 
 def main():

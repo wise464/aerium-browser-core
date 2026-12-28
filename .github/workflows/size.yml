@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Size
@@ -26,7 +26,7 @@ jobs:
       - name: Download the bundle
         uses: actions/download-artifact@v5
         with:
-          name: aerium-bundle-arm64
+          name: wise-bundle-arm64
           path: sealed
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}

@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Local build
@@ -36,12 +36,12 @@ concurrency:
 
 jobs:
   build:
-    runs-on: [self-hosted, linux, x64, aerium]
+    runs-on: [self-hosted, linux, x64, wise]
     timeout-minutes: 1440
     env:
       AERIUM_FLAVOR: full
       AERIUM_UI_DIR: ${{ github.workspace }}/ui
-      AERIUM_APK_BASE: aerium
+      AERIUM_APK_BASE: wise
       AERIUM_KIND: ${{ inputs.kind }}
       AERIUM_TARGET_CPU: ${{ inputs.arch }}
       JOB_TIMEOUT_MIN: '100000'
@@ -51,10 +51,10 @@ jobs:
           clean: false
           submodules: false
 
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           clean: false
@@ -74,8 +74,8 @@ jobs:
           STORE_TEST_JKS: ${{ secrets.STORE_TEST_JKS }}
         run: |
           chmod +x ./*.sh
-          mkdir -p "$HOME/aerium-logs"
-          log="$HOME/aerium-logs/build-${{ github.run_number }}.log"
+          mkdir -p "$HOME/wise-logs"
+          log="$HOME/wise-logs/build-${{ github.run_number }}.log"
           echo "Build output goes to $log on the runner."
           ./build.sh > "$log" 2>&1
 
@@ -92,7 +92,7 @@ jobs:
         if: ${{ inputs.kind == 'release' }}
         uses: actions/upload-artifact@v7
         with:
-          name: aerium-full-${{ inputs.arch }}
+          name: wise-full-${{ inputs.arch }}
           path: ${{ github.workspace }}/release/
           retention-days: 30
           compression-level: 0
@@ -100,4 +100,4 @@ jobs:
 
       - name: Point to the build log
         if: ${{ failure() }}
-        run: echo "Build failed. Read $HOME/aerium-logs/build-${{ github.run_number }}.log on the runner."
+        run: echo "Build failed. Read $HOME/wise-logs/build-${{ github.run_number }}.log on the runner."

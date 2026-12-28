@@ -1,7 +1,7 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -14,10 +14,10 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 
-import com.aeriumbrowser.android.api.AeriumCore;
-import com.aeriumbrowser.android.api.Slot;
-import com.aeriumbrowser.android.api.SurfaceFactory;
-import com.aeriumbrowser.android.api.SurfaceHost;
+import com.wise.browser.api.WISECore;
+import com.wise.browser.api.Slot;
+import com.wise.browser.api.SurfaceFactory;
+import com.wise.browser.api.SurfaceHost;
 
 import org.chromium.base.task.PostTask;
 import org.chromium.base.task.TaskTraits;
@@ -25,7 +25,7 @@ import org.chromium.chrome.browser.settings.MainSettings;
 import org.chromium.chrome.browser.settings.SettingsNavigationFactory;
 
 public class SurfaceFragment extends Fragment implements SurfaceHost {
-    private static final String SLOT = "aerium_slot";
+    private static final String SLOT = "wise_slot";
 
     public static void start(Context context, Slot slot) {
         SettingsNavigationFactory.createSettingsNavigation()
@@ -43,7 +43,7 @@ public class SurfaceFragment extends Fragment implements SurfaceHost {
             LayoutInflater inflater,
             @Nullable ViewGroup container,
             @Nullable Bundle savedInstanceState) {
-        SurfaceFactory factory = AeriumUi.surface(slot());
+        SurfaceFactory factory = WISEUi.surface(slot());
         View view = factory == null ? null : factory.create(inflater.getContext(), this);
         if (view != null) return view;
         PostTask.postTask(TaskTraits.UI_DEFAULT, this::showDefault);
@@ -51,8 +51,8 @@ public class SurfaceFragment extends Fragment implements SurfaceHost {
     }
 
     @Override
-    public AeriumCore core() {
-        return Aerium.core();
+    public WISECore core() {
+        return WISE.core();
     }
 
     @Override

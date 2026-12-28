@@ -1,9 +1,9 @@
 {
-  "_说明": "期望覆盖的默认项清单，不是可直接覆盖 Aerium defaults/ 的文件。fork 的 defaults/ 是一张变更表，需按其格式逐项落补丁。",
+  "_说明": "期望覆盖的默认项清单，不是可直接覆盖 WISE defaults/ 的文件。fork 的 defaults/ 是一张变更表，需按其格式逐项落补丁。",
   "搜索引擎": { "默认": "Google", "搜索URL": "https://www.google.com/search?q=", "备注": "现有 GeckoView 版已设 Google 为第 0 项，保持行为一致" },
   "主页": { "形态": "原生 View / 自定义 HTML 可切", "备注": "复用 wise NativeHome + HomeConfig" },
   "预设背景": ["bg1 云海日出（默认）", "bg2 水彩晕染", "bg3 深蓝星点", "bg4 紫粉山水"],
-  "扩展": { "来源": "Chrome Web Store", "商店布局": "Aerium 自动切桌面布局", "内置": "uBlock Origin Lite", "备注": "篡改猴为 MV3，Chrome 138+ 需手动开 Allow User Scripts" },
+  "扩展": { "来源": "Chrome Web Store", "商店布局": "WISE 自动切桌面布局", "内置": "uBlock Origin Lite", "备注": "篡改猴为 MV3，Chrome 138+ 需手动开 Allow User Scripts" },
   "广告拦截": { "规则": "Via 式自定义规则文本", "备注": "现有 AdBlockStore / RuleEditor 规则可保留为规则源；拦截通道改接 fork 的扩展或内置过滤器" },
   "下载": { "默认": "内置下载器", "可选": ["系统下载器", "ADM", "IDM", "每次询问"] },
   "包名": "com.wise.browser",

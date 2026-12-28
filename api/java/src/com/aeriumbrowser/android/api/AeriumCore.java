@@ -1,9 +1,9 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.api;
+package com.wise.browser.api;
 
-public interface AeriumCore {
+public interface WISECore {
     int VERSION = 1;
 
     int apiVersion();

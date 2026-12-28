@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Upload
@@ -37,8 +37,8 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          if ! curl -sf --max-time 20 https://dl.aeriumbrowser.com/robots.txt > /dev/null; then
-            echo "::notice::dl.aeriumbrowser.com is not set up yet"; exit 0
+          if ! curl -sf --max-time 20 https://dl.wise.com/robots.txt > /dev/null; then
+            echo "::notice::dl.wise.com is not set up yet"; exit 0
           fi
           version="${VERSION:-${GITHUB_REF_NAME#v}}"
           if [ "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$version" --jq .draft)" != false ]; then
@@ -46,4 +46,4 @@ jobs:
           fi
           mkdir release
           gh release download "v$version" --dir release --pattern '*.apk'
-          python3 .github/upload.py aerium "$version" release/*
+          python3 .github/upload.py wise "$version" release/*

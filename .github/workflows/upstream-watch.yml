@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: upstream-watch
@@ -39,11 +39,11 @@ jobs:
           echo "pinned=$PINNED" >> "$GITHUB_OUTPUT"
           echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
 
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: steps.watch.outputs.latest != ''
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           persist-credentials: false
@@ -92,5 +92,5 @@ jobs:
             echo
             echo "Release notes: https://chromereleases.googleblog.com/"
           } >> "$GITHUB_STEP_SUMMARY"
-          echo "::error title=Chromium $LATEST is out::Aerium is still on $PINNED."
+          echo "::error title=Chromium $LATEST is out::WISE is still on $PINNED."
           exit 1

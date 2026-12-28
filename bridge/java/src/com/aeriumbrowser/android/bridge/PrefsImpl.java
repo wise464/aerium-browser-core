@@ -1,10 +1,10 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
-import com.aeriumbrowser.android.api.PrefsApi;
-import com.aeriumbrowser.android.api.Subscription;
+import com.wise.browser.api.PrefsApi;
+import com.wise.browser.api.Subscription;
 
 import org.chromium.chrome.browser.profiles.ProfileManager;
 import org.chromium.components.prefs.PrefChangeRegistrar;

@@ -43,9 +43,9 @@ permissions:
   actions: write
 
 env:
-  AERIUM_FLAVOR: full
-  AERIUM_UI_DIR: ${{ format('{0}/ui', github.workspace) }}
-  AERIUM_APK_BASE: aerium
+  AERIUM_FLAVOR: core
+  AERIUM_UI_DIR: ''
+  AERIUM_APK_BASE: wise
   AERIUM_CHECKPOINT_KEY: ${{ secrets.AERIUM_CHECKPOINT_KEY }}
   AERIUM_STARTPAGE_TOKEN: ${{ secrets.STARTPAGE_TOKEN }}
   NINJA_JOBS: ${{ inputs.jobs }}

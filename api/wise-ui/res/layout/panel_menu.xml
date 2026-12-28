@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.wise.browser.GlassDock xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/menu_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="18dp"
+    android:paddingBottom="18dp"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp">
+
+    <!-- iOS sheet 顶部指示条 -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_sheet_handle" />
+
+    <!-- 第一行 6 项 -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:baselineAligned="false">
+        <include android:id="@+id/m_night" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_bookmark" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_history" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_download" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_incognito" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_tabs" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- 第二行 5 项 + 空位补齐 6 列 -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:baselineAligned="false"
+        android:layout_marginTop="24dp">
+        <include android:id="@+id/m_addbookmark" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_desktop" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_scripts" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_adblock" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_settings" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include android:id="@+id/m_exit" layout="@layout/panel_item"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+    </LinearLayout>
+</com.wise.browser.GlassDock>

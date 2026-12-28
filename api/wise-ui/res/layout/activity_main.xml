@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_app"
+    android:fitsSystemWindows="true">
+
+    <!-- 垂直占位：顶栏 / 进度 / 内容(权重) / 底栏，互不覆盖 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/top_bar"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="12dp"
+            android:paddingRight="8dp"
+            android:background="@android:color/transparent">
+
+            <LinearLayout
+                android:id="@+id/url_capsule"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_capsule"
+                android:paddingLeft="3dp"
+                android:paddingRight="2dp">
+
+                <ImageButton
+                    android:id="@+id/btn_secure"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="fitCenter"
+                    android:padding="6dp"
+                    android:tint="@color/icon"
+                    android:src="@drawable/ic_search"
+                    android:contentDescription="站点信息" />
+
+                <EditText
+                    android:id="@+id/url_bar"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:gravity="center_vertical"
+                    android:hint="@string/hint_url"
+                    android:textColorHint="@color/text_hint"
+                    android:textColor="@color/text_main"
+                    android:textSize="14sp"
+                    android:singleLine="true"
+                    android:imeOptions="actionGo"
+                    android:inputType="textUri"
+                    android:selectAllOnFocus="true"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp" />
+
+                <ImageButton
+                    android:id="@+id/btn_clear"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="fitCenter"
+                    android:padding="7dp"
+                    android:tint="@color/icon"
+                    android:src="@drawable/ic_close"
+                    android:visibility="gone"
+                    android:contentDescription="清空" />
+
+                <ImageButton
+                    android:id="@+id/btn_go"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="fitCenter"
+                    android:padding="7dp"
+                    android:tint="@color/accent"
+                    android:src="@drawable/ic_go"
+                    android:visibility="gone"
+                    android:contentDescription="前往" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btn_ext"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="4dp"
+                android:background="@drawable/bg_nav_circle"
+                android:scaleType="fitCenter"
+                android:padding="9dp"
+                android:tint="@color/icon"
+                android:src="@drawable/ic_extension"
+                android:contentDescription="扩展" />
+
+            <ImageButton
+                android:id="@+id/btn_action"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_nav_circle"
+                android:scaleType="fitCenter"
+                android:padding="9dp"
+                android:tint="@color/icon"
+                android:src="@drawable/ic_refresh"
+                android:contentDescription="刷新或停止" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:max="100"
+            android:progressDrawable="@drawable/bg_progress"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/content_host"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <org.mozilla.geckoview.GeckoView
+                android:id="@+id/geckoview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <!-- 底栏：纯色 + 一条细顶线，不再用玻璃框压住网页 -->
+        <FrameLayout
+            android:id="@+id/bottom_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/bg_bar"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="6dp">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/line" />
+
+            <!-- 纯横条：无边框卡片、无圆角框、无投影，图标均分整宽 -->
+            <LinearLayout
+                android:id="@+id/dock_bar"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@android:color/transparent"
+                android:paddingLeft="4dp"
+                android:paddingRight="4dp">
+
+                <ImageButton android:id="@+id/btn_back"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="fitCenter" android:padding="12dp"
+                    android:tint="@color/icon" android:src="@drawable/ic_back"
+                    android:contentDescription="后退" />
+                <ImageButton android:id="@+id/btn_forward"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="fitCenter" android:padding="12dp"
+                    android:tint="@color/icon" android:src="@drawable/ic_forward"
+                    android:contentDescription="前进" />
+                <ImageButton android:id="@+id/btn_home"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="fitCenter" android:padding="12dp"
+                    android:tint="@color/icon" android:src="@drawable/ic_home"
+                    android:contentDescription="主页" />
+                <ImageButton android:id="@+id/btn_tabs"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="fitCenter" android:padding="12dp"
+                    android:tint="@color/icon" android:src="@drawable/ic_tabs"
+                    android:contentDescription="标签页" />
+                <ImageButton android:id="@+id/btn_menu"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="fitCenter" android:padding="12dp"
+                    android:tint="@color/icon" android:src="@drawable/ic_menu"
+                    android:contentDescription="菜单" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

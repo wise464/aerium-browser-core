@@ -1,7 +1,7 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import android.app.Activity;
 import android.content.Context;
@@ -12,12 +12,12 @@ import android.provider.Browser;
 
 import androidx.annotation.Nullable;
 
-import com.aeriumbrowser.android.api.OpenMode;
-import com.aeriumbrowser.android.api.SavedTab;
-import com.aeriumbrowser.android.api.SavedTabGroup;
-import com.aeriumbrowser.android.api.Subscription;
-import com.aeriumbrowser.android.api.TabInfo;
-import com.aeriumbrowser.android.api.TabsApi;
+import com.wise.browser.api.OpenMode;
+import com.wise.browser.api.SavedTab;
+import com.wise.browser.api.SavedTabGroup;
+import com.wise.browser.api.Subscription;
+import com.wise.browser.api.TabInfo;
+import com.wise.browser.api.TabsApi;
 
 import org.chromium.base.ApplicationStatus;
 import org.chromium.base.Callback;

@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 import argparse
@@ -17,7 +17,7 @@ from refresh import git_env
 CHROMIUM = 'https://github.com/chromium/chromium'
 REVIEWED = [os.path.join(ROOT, 'tools', 'upstream_reviewed.txt'),
             os.path.join(ROOT, 'tools', 'google_known.txt')]
-DEFAULTS = os.path.join(ROOT, 'defaults', 'aerium_defaults.cc')
+DEFAULTS = os.path.join(ROOT, 'defaults', 'wise_defaults.cc')
 
 SHIPPED = ('base/', 'build/config/', 'cc/', 'chrome/', 'components/', 'content/', 'crypto/',
            'device/', 'extensions/', 'gpu/', 'media/', 'mojo/', 'net/', 'printing/', 'services/',
@@ -82,7 +82,7 @@ def fetch(work, versions):
         if git(['fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', *refs],
                work).returncode == 0:
             return
-    sys.exit('[aerium] FATAL: the Chromium versions could not be fetched')
+    sys.exit('[wise] FATAL: the Chromium versions could not be fetched')
 
 
 def changed(work, old, new):
@@ -162,7 +162,7 @@ def defined(path, text, names, settings):
 
 
 def scan(old, new, names=frozenset(), settings=frozenset()):
-    tmp = tempfile.mkdtemp(prefix='aerium-leftovers-')
+    tmp = tempfile.mkdtemp(prefix='wise-leftovers-')
     findings, others, had, has = {}, {}, set(), set()
     try:
         work = os.path.join(tmp, 'src')
@@ -222,7 +222,7 @@ def main():
     lines = [f'Upstream changes from {args.old} to {new}: {len(findings)} possible Google '
              f'leftovers, {len(open_items)} not reviewed yet.']
     if gone:
-        lines += ['', 'Names in aerium_defaults.cc that Chromium no longer has:']
+        lines += ['', 'Names in wise_defaults.cc that Chromium no longer has:']
         lines += [f'- `{name}`' for name in sorted(gone)]
     if open_items:
         lines += ['', 'Not reviewed yet:'] + [f'- `{k}` {v}' for k, v in sorted(open_items.items())]

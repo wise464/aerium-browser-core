@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 import argparse
@@ -65,8 +65,8 @@ def symbols(path):
 
 
 def group(raw, name):
-    if 'aerium' in name.lower():
-        return 'aerium', ''
+    if 'wise' in name.lower():
+        return 'wise', ''
     name = NOISE.sub('', name)
     found = [n for n in NAMESPACE.findall(name.split('(anonymous namespace)::', 1)[-1]
                                           if name.startswith('(anonymous') else name)]

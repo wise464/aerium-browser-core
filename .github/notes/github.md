@@ -1,12 +1,12 @@
-# Aerium @VERSION@
+# WISE @VERSION@
 
 This release brings the latest security fixes, stronger privacy, smoother performance on phones and tablets, and many fixes and improvements based on your feedback.
 
 ## Google Play comes first
 
-New versions always reach Google Play first. If you installed Aerium from Google Play, you don't need anything from this page, because updates come to you automatically.
+New versions always reach Google Play first. If you installed WISE from Google Play, you don't need anything from this page, because updates come to you automatically.
 
-[Aerium on Google Play](https://play.google.com/store/apps/details?id=com.aeriumbrowser.android)
+[WISE on Google Play](https://play.google.com/store/apps/details?id=com.wise.browser)
 
 ## Coming from an older GitHub APK?
 
@@ -23,4 +23,4 @@ On Android 17 and newer there are two, one classical and one post-quantum:
 
 ## Found a bug?
 
-Write to support@aeriumbrowser.com with your Aerium version, phone and the steps to repeat it.
+Write to support@wise.com with your WISE version, phone and the steps to repeat it.

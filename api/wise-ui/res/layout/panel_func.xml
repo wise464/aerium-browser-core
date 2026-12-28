@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/func_root"
+    android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+    android:orientation="vertical" android:gravity="center_horizontal"
+    android:background="?android:attr/selectableItemBackgroundBorderless" android:padding="4dp">
+    <FrameLayout android:id="@+id/func_icon_box" android:layout_width="54dp" android:layout_height="54dp"
+        android:background="@drawable/bg_card_soft">
+        <ImageView android:id="@+id/func_icon" android:layout_width="24dp" android:layout_height="24dp"
+            android:layout_gravity="center" android:tint="@color/icon"
+            android:src="@drawable/ic_star" android:contentDescription="功能" />
+    </FrameLayout>
+    <TextView android:id="@+id/func_label" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="添加书签" android:textSize="12sp"
+        android:textColor="@color/text_main" android:layout_marginTop="9dp" android:singleLine="true" />
+</LinearLayout>

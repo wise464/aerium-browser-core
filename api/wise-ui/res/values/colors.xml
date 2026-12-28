@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_app">#FFF7F8FA</color>
+    <color name="bg_bar">#FFFFFFFF</color>
+    <color name="capsule">#FFF0F2F6</color>
+    <color name="icon">#FF5A606C</color>
+    <color name="text_main">#FF1B1E24</color>
+    <color name="text_hint">#FF8A909B</color>
+    <color name="accent">#FF4C6FFF</color>
+    <color name="line">#FFE9EBEF</color>
+    <color name="panel_blue">#FF4C6FFF</color>
+    <color name="nav_ink">#FF1B1E24</color>
+</resources>

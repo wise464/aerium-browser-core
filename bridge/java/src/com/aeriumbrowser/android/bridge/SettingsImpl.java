@@ -1,16 +1,16 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import android.content.SharedPreferences;
 
 import androidx.annotation.Nullable;
 
-import com.aeriumbrowser.android.api.CoreSettings;
-import com.aeriumbrowser.android.api.Setting;
-import com.aeriumbrowser.android.api.SettingsApi;
-import com.aeriumbrowser.android.api.Subscription;
+import com.wise.browser.api.CoreSettings;
+import com.wise.browser.api.Setting;
+import com.wise.browser.api.SettingsApi;
+import com.wise.browser.api.Subscription;
 
 import org.chromium.base.ContextUtils;
 import org.chromium.chrome.browser.homepage.HomepageManager;
@@ -40,11 +40,11 @@ final class SettingsImpl implements SettingsApi {
     @Override
     public <T> void set(Setting<T> setting, T value) {
         if (setting == CoreSettings.EXTERNAL_LINKS_IN_AEROGEL) {
-            AeriumPrefs.set(AeriumPrefs.EXTERNAL_LINKS_IN_AEROGEL, (Boolean) value);
+            WISEPrefs.set(WISEPrefs.EXTERNAL_LINKS_IN_AEROGEL, (Boolean) value);
         } else if (setting == CoreSettings.CLOSE_TABS_ON_EXIT) {
-            AeriumPrefs.set(AeriumPrefs.CLOSE_TABS_ON_EXIT, (Boolean) value);
+            WISEPrefs.set(WISEPrefs.CLOSE_TABS_ON_EXIT, (Boolean) value);
         } else if (setting == CoreSettings.REFERRER_POLICY) {
-            AeriumPrefs.setCrossOriginReferrer(referrerMode((String) value));
+            WISEPrefs.setCrossOriginReferrer(referrerMode((String) value));
         } else if (setting == CoreSettings.WEBRTC_POLICY) {
             prefs().setString(WEBRTC_PREF, webrtcPolicy((String) value));
         } else if (setting == CoreSettings.SEARCH_SUGGESTIONS) {
@@ -85,13 +85,13 @@ final class SettingsImpl implements SettingsApi {
 
     private Object read(Setting<?> setting) {
         if (setting == CoreSettings.EXTERNAL_LINKS_IN_AEROGEL) {
-            return AeriumPrefs.get(AeriumPrefs.EXTERNAL_LINKS_IN_AEROGEL);
+            return WISEPrefs.get(WISEPrefs.EXTERNAL_LINKS_IN_AEROGEL);
         }
         if (setting == CoreSettings.CLOSE_TABS_ON_EXIT) {
-            return AeriumPrefs.get(AeriumPrefs.CLOSE_TABS_ON_EXIT);
+            return WISEPrefs.get(WISEPrefs.CLOSE_TABS_ON_EXIT);
         }
         if (setting == CoreSettings.REFERRER_POLICY) {
-            int mode = AeriumPrefs.getCrossOriginReferrer();
+            int mode = WISEPrefs.getCrossOriginReferrer();
             return REFERRER_MODES[mode >= 0 && mode < REFERRER_MODES.length ? mode : 0];
         }
         if (setting == CoreSettings.WEBRTC_POLICY) {
@@ -115,10 +115,10 @@ final class SettingsImpl implements SettingsApi {
 
     private static String sharedKey(Setting<?> setting) {
         if (setting == CoreSettings.EXTERNAL_LINKS_IN_AEROGEL) {
-            return AeriumPrefs.EXTERNAL_LINKS_IN_AEROGEL;
+            return WISEPrefs.EXTERNAL_LINKS_IN_AEROGEL;
         }
-        if (setting == CoreSettings.CLOSE_TABS_ON_EXIT) return AeriumPrefs.CLOSE_TABS_ON_EXIT;
-        if (setting == CoreSettings.REFERRER_POLICY) return AeriumPrefs.CROSS_ORIGIN_REFERRER;
+        if (setting == CoreSettings.CLOSE_TABS_ON_EXIT) return WISEPrefs.CLOSE_TABS_ON_EXIT;
+        if (setting == CoreSettings.REFERRER_POLICY) return WISEPrefs.CROSS_ORIGIN_REFERRER;
         throw unknown(setting);
     }
 

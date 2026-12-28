@@ -1,24 +1,24 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
-import com.aeriumbrowser.android.api.ActionsApi;
-import com.aeriumbrowser.android.api.AeriumCore;
-import com.aeriumbrowser.android.api.BrowsingDataApi;
-import com.aeriumbrowser.android.api.ExtensionsApi;
-import com.aeriumbrowser.android.api.NavigationApi;
-import com.aeriumbrowser.android.api.PrefsApi;
-import com.aeriumbrowser.android.api.SettingsApi;
-import com.aeriumbrowser.android.api.SitesApi;
-import com.aeriumbrowser.android.api.TabsApi;
-import com.aeriumbrowser.android.api.WebAppsApi;
+import com.wise.browser.api.ActionsApi;
+import com.wise.browser.api.WISECore;
+import com.wise.browser.api.BrowsingDataApi;
+import com.wise.browser.api.ExtensionsApi;
+import com.wise.browser.api.NavigationApi;
+import com.wise.browser.api.PrefsApi;
+import com.wise.browser.api.SettingsApi;
+import com.wise.browser.api.SitesApi;
+import com.wise.browser.api.TabsApi;
+import com.wise.browser.api.WebAppsApi;
 
 import org.chromium.build.annotations.ServiceImpl;
 
-@ServiceImpl(AeriumCore.class)
-public class CoreService implements AeriumCore {
-    private final AeriumCore mCore = Aerium.core();
+@ServiceImpl(WISECore.class)
+public class CoreService implements WISECore {
+    private final WISECore mCore = WISE.core();
 
     @Override
     public int apiVersion() {

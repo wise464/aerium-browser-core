@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 import argparse
@@ -192,7 +192,7 @@ def main():
         if aerogel:
             if name == 'aerogel-never-asked':
                 entry.pop('incognito', None)
-            prefs.setdefault('aerium', {})['external_links_in_aerogel'] = True
+            prefs.setdefault('wise', {})['external_links_in_aerogel'] = True
             with open('out/prefs.json', 'w') as f:
                 json.dump(prefs, f)
             write(path, 'out/prefs.json')

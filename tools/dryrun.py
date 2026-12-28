@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 import argparse
@@ -99,7 +99,7 @@ def run(version, roots, keep):
     folders = shown + hidden
     repos = [''] + sorted({os.path.relpath(r, f) for f in folders for r, _, n in os.walk(f)
                            if r != f and any(x.endswith('.patch') for x in n)})
-    tmp = tempfile.mkdtemp(prefix='aerium-dryrun-')
+    tmp = tempfile.mkdtemp(prefix='wise-dryrun-')
     report = {'clean': [], 'merged': [], 'failed': [], 'missing': [], 'hidden': {}}
     deps = None
     try:
@@ -116,14 +116,14 @@ def run(version, roots, keep):
                     deps = read(['show', f'{version}:DEPS'], os.path.join(tmp, 'src'))
                 sources, rev = source_of(deps, repo)
                 if not sources or not fetch(work, sources, rev):
-                    print(f'[aerium] {repo} could not be fetched', file=sys.stderr)
+                    print(f'[wise] {repo} could not be fetched', file=sys.stderr)
                     report['missing'].append(repo)
                     continue
                 rev = 'FETCH_HEAD'
             else:
                 if not fetch(work, [os.environ.get('CHROMIUM_SOURCE') or CHROMIUM],
                              f'+refs/tags/{version}:refs/tags/{version}'):
-                    sys.exit(f'[aerium] FATAL: {version} could not be fetched')
+                    sys.exit(f'[wise] FATAL: {version} could not be fetched')
                 rev = version
             gone = checkout(work, rev, need)
             public = {f for p, secret in series if not secret for f in files_of(p)}

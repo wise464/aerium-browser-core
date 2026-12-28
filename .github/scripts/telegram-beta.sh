@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 set -euo pipefail
 
@@ -7,7 +7,7 @@ for v in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID TELEGRAM_API_ID TELEGRAM_API_HASH; 
   if [ -z "${!v:-}" ]; then echo "$v is not set"; exit 1; fi
 done
 
-apk=$(find "$GITHUB_WORKSPACE/release" -maxdepth 1 \( -name 'aerium-*.apk' -o -name 'aerium-*.aab' \) | sort | head -n1)
+apk=$(find "$GITHUB_WORKSPACE/release" -maxdepth 1 \( -name 'wise-*.apk' -o -name 'wise-*.aab' \) | sort | head -n1)
 [ -n "$apk" ] || { echo "Nothing to send"; exit 1; }
 label=beta
 [ "${AERIUM_KIND:-}" = bundle ] && label="app bundle"
@@ -99,7 +99,7 @@ send() {
 }
 
 ok=0
-if send "$apk" "Aerium $version $label, build $number
+if send "$apk" "WISE $version $label, build $number
 sha256 $sum"; then
   ok=1
 fi
@@ -111,7 +111,7 @@ if [ "$ok" = 1 ] && [ "${AERIUM_KIND:-}" = bundle ]; then
     cp "$apk.mapping" "$mapping_txt"
     send "$mapping_txt" "Deobfuscation file for Play Console, build $number" || true
   fi
-  symbols=$(find "$GITHUB_WORKSPACE/release" -maxdepth 1 -name 'aerium-*-native-debug-symbols.zip' | head -n1)
+  symbols=$(find "$GITHUB_WORKSPACE/release" -maxdepth 1 -name 'wise-*-native-debug-symbols.zip' | head -n1)
   if [ -n "$symbols" ]; then
     sleep 20
     send "$symbols" "Native debug symbols for Play Console, build $number" || true

@@ -1,7 +1,7 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import android.content.Context;
 import android.content.Intent;
@@ -10,8 +10,8 @@ import android.graphics.Bitmap;
 
 import androidx.annotation.Nullable;
 
-import com.aeriumbrowser.android.api.WebAppInfo;
-import com.aeriumbrowser.android.api.WebAppsApi;
+import com.wise.browser.api.WebAppInfo;
+import com.wise.browser.api.WebAppsApi;
 
 import org.chromium.base.ContextUtils;
 import org.chromium.base.IntentUtils;
@@ -27,7 +27,7 @@ import java.util.Collections;
 import java.util.List;
 
 final class WebAppsImpl implements WebAppsApi {
-    private static final String TAG = "AeriumWebApps";
+    private static final String TAG = "WISEWebApps";
 
     @Override
     public List<WebAppInfo> list() {

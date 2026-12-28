@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Build
@@ -71,11 +71,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -106,11 +106,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -141,11 +141,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -176,11 +176,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -211,11 +211,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -246,11 +246,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -281,11 +281,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -316,11 +316,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -351,11 +351,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -386,11 +386,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -421,11 +421,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -456,11 +456,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -491,11 +491,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -526,11 +526,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -561,11 +561,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -596,11 +596,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -631,11 +631,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -666,11 +666,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -701,11 +701,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -736,11 +736,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -771,11 +771,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -806,11 +806,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -841,11 +841,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -876,11 +876,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: false
-      - name: Check out the Aerium layer
+      - name: Check out the WISE layer
         if: ${{ env.AERIUM_FLAVOR == 'full' }}
         uses: actions/checkout@v5
         with:
-          repository: aerium-browser/aerium-browser-ui
+          repository: wise-browser/wise-browser-ui
           ssh-key: ${{ secrets.AERIUM_UI_KEY }}
           path: ui
           fetch-depth: 0
@@ -917,5 +917,5 @@ jobs:
               echo "Beta build finished. The APK was sent to the Telegram channel."
             fi
           else
-            echo "Core build finished. The APK is in the aerium-android-${{ inputs.arch || 'arm64' }} artifact."
+            echo "Core build finished. The APK is in the wise-android-${{ inputs.arch || 'arm64' }} artifact."
           fi

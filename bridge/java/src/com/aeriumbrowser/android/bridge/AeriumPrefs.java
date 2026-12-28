@@ -1,20 +1,20 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import org.chromium.base.CommandLine;
 import org.chromium.base.ContextUtils;
 
-public final class AeriumPrefs {
-    public static final String EXTERNAL_LINKS_IN_AEROGEL = "aerium.external_links_in_aerogel";
-    public static final String CLOSE_TABS_ON_EXIT = "aerium.close_tabs_on_exit";
-    public static final String CROSS_ORIGIN_REFERRER = "aerium.cross_origin_referrer";
-    public static final String CROSS_ORIGIN_REFERRER_SWITCH = "aerium-cross-origin-referrer";
-    public static final String FEATURES_OFF = "aerium.features_off";
-    public static final String FEATURES_OFF_SWITCH = "aerium-features-off";
+public final class WISEPrefs {
+    public static final String EXTERNAL_LINKS_IN_AEROGEL = "wise.external_links_in_aerogel";
+    public static final String CLOSE_TABS_ON_EXIT = "wise.close_tabs_on_exit";
+    public static final String CROSS_ORIGIN_REFERRER = "wise.cross_origin_referrer";
+    public static final String CROSS_ORIGIN_REFERRER_SWITCH = "wise-cross-origin-referrer";
+    public static final String FEATURES_OFF = "wise.features_off";
+    public static final String FEATURES_OFF_SWITCH = "wise-features-off";
 
-    private AeriumPrefs() {}
+    private WISEPrefs() {}
 
     public static boolean get(String key) {
         return ContextUtils.getAppSharedPreferences().getBoolean(key, false);

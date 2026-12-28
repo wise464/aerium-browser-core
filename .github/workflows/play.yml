@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Play release
@@ -57,7 +57,7 @@ jobs:
             exit 1
           fi
           found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
-            --jq '.artifacts[] | select(.name == "aerium-bundle-arm64" and .expired == false) | .id' | head -n 1)
+            --jq '.artifacts[] | select(.name == "wise-bundle-arm64" and .expired == false) | .id' | head -n 1)
           if [ -z "$found" ]; then
             echo "Run $RUN_ID has no saved bundle, nothing to send."
             [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && exit 1
@@ -79,7 +79,7 @@ jobs:
         if: steps.run.outputs.skip != 'true'
         uses: actions/download-artifact@v5
         with:
-          name: aerium-bundle-arm64
+          name: wise-bundle-arm64
           path: sealed
           run-id: ${{ steps.run.outputs.id }}
           github-token: ${{ github.token }}
@@ -117,7 +117,7 @@ jobs:
           python3 tools/play_release.py --bundle bundle/app.aab "${args[@]}" \
             --version "$VERSION" --build "$BUILD" --track "$TRACK" \
             --notes .github/notes/play.txt \
-            --out "release/aerium-$VERSION-arm64-v8a.apk"
+            --out "release/wise-$VERSION-arm64-v8a.apk"
           rm -rf bundle
 
       - name: Check the signed APK
@@ -128,7 +128,7 @@ jobs:
         run: |
           set -euo pipefail
           tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
-          apk="release/aerium-$VERSION-arm64-v8a.apk"
+          apk="release/wise-$VERSION-arm64-v8a.apk"
           signer=$("${tools}apksigner" verify --print-certs --min-sdk-version 28 "$apk" \
             | grep -v '^Source Stamp' \
             | sed -n 's/^.*Signer.* certificate SHA-256 digest: //p' | sort -u)
@@ -142,9 +142,9 @@ jobs:
             esac
           done <<<"$signer"
           badging=$("${tools}aapt2" dump badging "$apk" | sed -n 1p)
-          grep -qF "name='com.aeriumbrowser.android' versionCode='$CODE' versionName='$VERSION'" <<<"$badging"
+          grep -qF "name='com.wise.browser' versionCode='$CODE' versionName='$VERSION'" <<<"$badging"
           cd release
-          sha256sum aerium-*.apk | tee SHA256SUMS.txt
+          sha256sum wise-*.apk | tee SHA256SUMS.txt
 
       - name: Send the signed APK to Telegram
         id: telegram
@@ -194,7 +194,7 @@ jobs:
         uses: actions/attest-build-provenance@v2
         continue-on-error: true
         with:
-          subject-path: release/aerium-*.apk
+          subject-path: release/wise-*.apk
 
       - name: Pick the release tag
         id: tag
@@ -240,13 +240,13 @@ jobs:
           token: ${{ secrets.RELEASE_TOKEN || github.token }}
           tag_name: ${{ steps.tag.outputs.tag }}
           target_commitish: ${{ steps.tag.outputs.target }}
-          name: Aerium ${{ steps.files.outputs.version }}
+          name: WISE ${{ steps.files.outputs.version }}
           body_path: release/notes.md
           draft: true
           make_latest: 'true'
           fail_on_unmatched_files: true
           files: |
-            release/aerium-*.apk
+            release/wise-*.apk
             release/SHA256SUMS.txt
 
       - name: Draft the release with the workflow token
@@ -257,13 +257,13 @@ jobs:
           token: ${{ github.token }}
           tag_name: ${{ steps.tag.outputs.tag }}
           target_commitish: ${{ steps.tag.outputs.target }}
-          name: Aerium ${{ steps.files.outputs.version }}
+          name: WISE ${{ steps.files.outputs.version }}
           body_path: release/notes.md
           draft: true
           make_latest: 'true'
           fail_on_unmatched_files: true
           files: |
-            release/aerium-*.apk
+            release/wise-*.apk
             release/SHA256SUMS.txt
 
       - name: Check the draft

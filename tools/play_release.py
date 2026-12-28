@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 import argparse
 import base64
@@ -342,7 +342,7 @@ def fetch(play, code, out, wait):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--package', default='com.aeriumbrowser.android')
+    parser.add_argument('--package', default='com.wise.browser')
     parser.add_argument('--bundle', required=True)
     parser.add_argument('--mapping')
     parser.add_argument('--symbols')

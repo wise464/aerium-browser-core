@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 import argparse
@@ -15,7 +15,7 @@ from fontTools.varLib import instancer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "badge-font", "onest-latin.woff2")
-REPO = "aerium-browser/aerium-browser-core"
+REPO = "wise-browser/wise-browser-core"
 CHROMIUM = ("https://versionhistory.googleapis.com/v1/chrome/platforms/android/"
             "channels/stable/versions?order_by=version%20desc&pageSize=1")
 
@@ -93,7 +93,7 @@ def badge(regular, bold, label, value, icon=None):
 
 
 def fetch(url):
-    headers = {"User-Agent": "aerium-badges", "Accept": "application/json"}
+    headers = {"User-Agent": "wise-badges", "Accept": "application/json"}
     token = os.environ.get("GITHUB_TOKEN")
     if token and "api.github.com" in url:
         headers["Authorization"] = f"Bearer {token}"
@@ -141,7 +141,7 @@ def main():
         for name, svg in checks.items():
             with open(os.path.join(args.out, name), "w", encoding="utf-8") as f:
                 f.write(svg)
-        print(f"[aerium] check badges: {', '.join(sorted(checks))}")
+        print(f"[wise] check badges: {', '.join(sorted(checks))}")
         return 0
 
     version = args.version or latest_release()
@@ -150,7 +150,7 @@ def main():
 
     regular, bold = Font(400), Font(600)
     badges = {
-        "aerium.svg": badge(regular, bold, "Aerium", version, "logo"),
+        "wise.svg": badge(regular, bold, "WISE", version, "logo"),
         "chromium.svg": badge(regular, bold, "Latest Chromium", chromium),
         "downloads.svg": badge(regular, bold, "Downloads", args.downloads),
         "stars.svg": badge(regular, bold, "Stars", stars, "star"),
@@ -160,7 +160,7 @@ def main():
     for name, svg in badges.items():
         with open(os.path.join(args.out, name), "w", encoding="utf-8") as f:
             f.write(svg)
-    print(f"[aerium] badges: Aerium {version}, Chromium {chromium}, {stars} stars")
+    print(f"[wise] badges: WISE {version}, Chromium {chromium}, {stars} stars")
     return 0
 
 

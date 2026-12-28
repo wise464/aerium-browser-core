@@ -1,7 +1,7 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import android.app.Activity;
 import android.content.res.Configuration;
@@ -17,10 +17,10 @@ import androidx.activity.ComponentDialog;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
-import com.aeriumbrowser.android.api.AeriumCore;
-import com.aeriumbrowser.android.api.Slot;
-import com.aeriumbrowser.android.api.SurfaceFactory;
-import com.aeriumbrowser.android.api.SurfaceHost;
+import com.wise.browser.api.WISECore;
+import com.wise.browser.api.Slot;
+import com.wise.browser.api.SurfaceFactory;
+import com.wise.browser.api.SurfaceHost;
 
 import org.chromium.chrome.browser.lifecycle.ActivityLifecycleDispatcher;
 import org.chromium.chrome.browser.lifecycle.DestroyObserver;
@@ -41,7 +41,7 @@ public class SurfaceDialog implements SurfaceHost {
     }
 
     public static boolean show(Tab tab, Slot slot, Runnable showDefault) {
-        SurfaceFactory factory = AeriumUi.surface(slot);
+        SurfaceFactory factory = WISEUi.surface(slot);
         Activity activity = TabUtils.getActivity(tab);
         if (factory == null || activity == null) return false;
         SurfaceDialog host = new SurfaceDialog(activity, tab.getId(), showDefault);
@@ -53,7 +53,7 @@ public class SurfaceDialog implements SurfaceHost {
 
     public static boolean show(
             Activity activity, Slot slot, ActivityLifecycleDispatcher lifecycle) {
-        SurfaceFactory factory = AeriumUi.surface(slot);
+        SurfaceFactory factory = WISEUi.surface(slot);
         if (factory == null) return false;
         SurfaceDialog host = new SurfaceDialog(activity, NO_TAB, () -> {});
         View view = factory.create(activity, host);
@@ -76,8 +76,8 @@ public class SurfaceDialog implements SurfaceHost {
     }
 
     @Override
-    public AeriumCore core() {
-        return Aerium.core();
+    public WISECore core() {
+        return WISE.core();
     }
 
     @Override

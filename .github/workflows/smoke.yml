@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Smoke
@@ -72,7 +72,7 @@ jobs:
           URL: ${{ inputs.apk_url }}
         run: |
           mkdir -p release
-          curl -sSfL -o release/aerium-published.apk "$URL"
+          curl -sSfL -o release/wise-published.apk "$URL"
       - name: Find the app
         id: app
         if: ${{ !inputs.apk_url }}
@@ -84,7 +84,7 @@ jobs:
           set -euo pipefail
           names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" \
             --jq '.artifacts[] | select(.expired == false) | .name')
-          for one in "aerium-full-$ARCH" "aerium-bundle-$ARCH"; do
+          for one in "wise-full-$ARCH" "wise-bundle-$ARCH"; do
             if grep -qxF "$one" <<<"$names"; then
               echo "name=$one" >> "$GITHUB_OUTPUT"
               echo "$one"
@@ -102,7 +102,7 @@ jobs:
           run-id: ${{ inputs.run_id || github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - name: Turn the bundle into an APK
-        if: ${{ startsWith(steps.app.outputs.name, 'aerium-bundle-') }}
+        if: ${{ startsWith(steps.app.outputs.name, 'wise-bundle-') }}
         env:
           VERSION: '1.18.1'
           SUM: '675786493983787ffa11550bdb7c0715679a44e1643f3ff980a529e9c822595c'
@@ -121,13 +121,13 @@ jobs:
           java -jar bundletool.jar build-apks --bundle=bundle/app.aab --output=app.apks --mode=universal \
             --ks=test.jks --ks-pass=pass:android --ks-key-alias=test
           unzip -q app.apks universal.apk
-          mv universal.apk release/aerium-bundle.apk
-          [ -f bundle/mapping.txt ] && mv bundle/mapping.txt release/aerium-bundle.apk.mapping
+          mv universal.apk release/wise-bundle.apk
+          [ -f bundle/mapping.txt ] && mv bundle/mapping.txt release/wise-bundle.apk.mapping
           rm -rf bundle app.apks
           ls -la release
       - name: List what the APK carries
         run: |
-          apk=$(ls release/aerium-*.apk | grep -v mapping | head -n1)
+          apk=$(ls release/wise-*.apk | grep -v mapping | head -n1)
           ls -la release
           unzip -lv "$apk" | awk 'NR>3 && $NF ~ /^(assets|lib)\// {print $2, $1, $NF}' | sort -k3
           echo "assets: $(unzip -l "$apk" | grep -c ' assets/')"
@@ -140,7 +140,7 @@ jobs:
           echo "native asset paths:"
           strings -n 8 libchrome.so | grep -E '^assets/[a-z_0-9/%.-]+$' | sort -u | head -20
           unzip -p "$apk" resources.arsc > resources.arsc
-          for phrase in 'gone Incognito' 'in Aerogel' 'Incognito tabs' 'Aerogel tabs' 'Chrome notifications' 'Aerium notifications' 'Sign in to Chrome' 'Google services' 'Chromium'; do
+          for phrase in 'gone Incognito' 'in Aerogel' 'Incognito tabs' 'Aerogel tabs' 'Chrome notifications' 'WISE notifications' 'Sign in to Chrome' 'Google services' 'Chromium'; do
             n8=$(grep -a -o -F "$phrase" resources.arsc | wc -l)
             n16=$(strings -e l -n 4 resources.arsc | grep -o -F "$phrase" | wc -l)
             echo "phrase '$phrase': $n8 utf8, $n16 utf16"
@@ -151,7 +151,7 @@ jobs:
           mkdir -p out
           cat > smoke.sh <<'EOF'
           set -x
-          apk=$(ls release/aerium-*.apk | grep -v mapping | head -n1)
+          apk=$(ls release/wise-*.apk | grep -v mapping | head -n1)
           aapt2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -n1)
           pkg=$("$aapt2" dump badging "$apk" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
           if [ "$FLOW" = blocking ]; then
@@ -197,7 +197,7 @@ jobs:
             tap 'text="Install [0-9]+"'
             for i in $(seq 1 18); do
               sleep 10
-              adb shell "cat /data/data/$pkg/shared_prefs/${pkg}_preferences.xml" 2>/dev/null | grep -oE 'aerium_extension_install_progress">[^<]*' >> out/progress.txt
+              adb shell "cat /data/data/$pkg/shared_prefs/${pkg}_preferences.xml" 2>/dev/null | grep -oE 'wise_extension_install_progress">[^<]*' >> out/progress.txt
             done
             adb shell uiautomator dump /sdcard/ui_ready.xml > /dev/null 2>&1 && adb pull /sdcard/ui_ready.xml out/ui_ready.xml
             adb shell screencap -p /sdcard/ready.png && adb pull /sdcard/ready.png out/ready.png
@@ -219,8 +219,8 @@ jobs:
       - name: Check the extension sources from the runner
         if: ${{ env.FLOW == 'onboarding' }}
         run: |
-          curl -sS -o /dev/null -w 'web store: %{http_code} %{redirect_url}\n' -A Aerium 'https://clients2.google.com/service/update2/crx?response=redirect&prodversion=160.0.8195.84&acceptformat=crx3&x=id%3Dfnaicdffflnofjppbagibeoednhnbjhg%26uc' | cut -c1-160 || true
-          curl -sS -o /dev/null -w 'github: %{http_code}\n' -A Aerium -H 'Accept: application/vnd.github+json' https://api.github.com/repos/gorhill/uBlock/releases/latest || true
+          curl -sS -o /dev/null -w 'web store: %{http_code} %{redirect_url}\n' -A WISE 'https://clients2.google.com/service/update2/crx?response=redirect&prodversion=160.0.8195.84&acceptformat=crx3&x=id%3Dfnaicdffflnofjppbagibeoednhnbjhg%26uc' | cut -c1-160 || true
+          curl -sS -o /dev/null -w 'github: %{http_code}\n' -A WISE -H 'Accept: application/vnd.github+json' https://api.github.com/repos/gorhill/uBlock/releases/latest || true
       - name: Run the APK in an emulator
         if: ${{ env.FLOW != 'inspect' }}
         uses: reactivecircus/android-emulator-runner@v2
@@ -270,7 +270,7 @@ jobs:
             cat out/extdirs.txt 2>/dev/null
             echo "--- extension log lines ---"
             grep -iE 'crx|extension|unpack|install' out/logcat_flow.txt 2>/dev/null | grep -iE 'chromium|cr_' \
-              | sed -E 's/^[0-9-]+ [0-9:.]+ +[0-9]+ +[0-9]+ //; s/com\.aeriumbrowser\.android\.ui\.[A-Za-z0-9_.$]+/[aerium ui]/g' | head -n 60
+              | sed -E 's/^[0-9-]+ [0-9:.]+ +[0-9]+ +[0-9]+ //; s/com\.wise\.android\.ui\.[A-Za-z0-9_.$]+/[wise ui]/g' | head -n 60
           fi
           echo "--- text after skip ---"
           grep -oE 'text="[^"]+"' out/ui2.xml 2>/dev/null | sed 's/^text=//' | head -n 30
@@ -280,7 +280,7 @@ jobs:
           echo "--- processes with a native crash ---"
           grep -ohE '>>> [^ ]+ <<<' out/crash.txt out/crash2.txt 2>/dev/null | sed -E 's/:[0-9]+ <<</ <<</' | sort | uniq -c
           echo "--- native crash signal ---"
-          grep -hE 'signal [0-9]+ \(|Abort message|Cause:' out/crash2.txt 2>/dev/null | sed -E 's/^.*(signal [0-9]|Abort message|Cause:)/\1/' | sed -E 's/com\.aeriumbrowser\.android\.ui\.[A-Za-z0-9_.$]+/[aerium ui]/g' | sort | uniq -c | head -n 10
+          grep -hE 'signal [0-9]+ \(|Abort message|Cause:' out/crash2.txt 2>/dev/null | sed -E 's/^.*(signal [0-9]|Abort message|Cause:)/\1/' | sed -E 's/com\.wise\.android\.ui\.[A-Za-z0-9_.$]+/[wise ui]/g' | sort | uniq -c | head -n 10
           echo "--- native crash frames ---"
           awk '/\*\*\* \*\*\* \*\*\*/{n++} n==1' out/crash2.txt 2>/dev/null | grep -E '#[0-9]+ pc ' \
             | sed -E 's/^.*(#[0-9]+) pc [0-9a-f]+ +/\1 /; s/ \(BuildId.*//; s#/data/app/[^ ]*/base\.apk#base.apk#' | head -n 16
@@ -288,7 +288,7 @@ jobs:
             [ -s "$f" ] || continue
             awk '/FATAL EXCEPTION/{on=1} on{print} /^\s*$/{if(on)exit}' "$f" \
               | sed -E 's/^[0-9-]+ [0-9:.]+ +[0-9]+ +[0-9]+ [A-Z] [A-Za-z]+ *: //' \
-              | sed -E 's/com\.aeriumbrowser\.android\.ui\.[A-Za-z0-9_.$]+/[aerium ui]/g' \
+              | sed -E 's/com\.wise\.android\.ui\.[A-Za-z0-9_.$]+/[wise ui]/g' \
               | head -n 60
             break
           done

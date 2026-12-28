@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# 在 Aerium fork checkout 里审计 / 执行品牌替换。
+# 在 WISE fork checkout 里审计 / 执行品牌替换。
 # 默认 dry-run：只列出命中，不改任何文件。确认清单后加 --apply 才写盘。
 #
 # 用法（在 fork 仓库根目录执行）：
@@ -20,7 +20,7 @@ for arg in "$@"; do
 done
 
 cd "$ROOT" || { echo "目录不存在: $ROOT"; exit 1; }
-[ -f chromium.pin ] || { echo "✗ 当前目录不像 Aerium fork（缺 chromium.pin）"; exit 1; }
+[ -f chromium.pin ] || { echo "✗ 当前目录不像 WISE fork（缺 chromium.pin）"; exit 1; }
 
 echo "基座: $(cat chromium.pin)"
 echo "包名: $SRC_PACKAGE -> $DST_PACKAGE"
@@ -70,7 +70,7 @@ done
 echo "✓ 完成，原文件备份为 *.wisebak"
 echo
 echo "接下来必做："
-echo "  1) 替换 res/mipmap-* 与 res/drawable 里的 Aerium 图标（商标限制）"
+echo "  1) 替换 res/mipmap-* 与 res/drawable 里的 WISE 图标（商标限制）"
 echo "  2) 核对 NOTICE / LICENSE，写自己的品牌声明"
 echo "  3) bash apply.sh 验证 patches/ 仍能打到 Chromium 源码上"
-echo "  4) 生成自签名 keystore，勿复用 Aerium 官方证书"
+echo "  4) 生成自签名 keystore，勿复用 WISE 官方证书"

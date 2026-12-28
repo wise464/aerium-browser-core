@@ -1,7 +1,7 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import android.app.Activity;
 import android.content.Context;
@@ -9,8 +9,8 @@ import android.graphics.Bitmap;
 
 import androidx.annotation.Nullable;
 
-import com.aeriumbrowser.android.api.SiteUsage;
-import com.aeriumbrowser.android.api.SitesApi;
+import com.wise.browser.api.SiteUsage;
+import com.wise.browser.api.SitesApi;
 
 import org.chromium.base.ContextUtils;
 import org.chromium.base.task.PostTask;

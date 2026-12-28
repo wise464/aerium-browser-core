@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 import hashlib
@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-HOST = os.environ.get('DOWNLOADS_URL', 'https://dl.aeriumbrowser.com')
+HOST = os.environ.get('DOWNLOADS_URL', 'https://dl.wise.com')
 
 
 def fetch(url, data=None, headers=None, method=None):
@@ -28,9 +28,9 @@ def fetch(url, data=None, headers=None, method=None):
 
 
 def token():
-    ask = os.environ['ACTIONS_ID_TOKEN_REQUEST_URL'] + '&audience=aerium-downloads'
+    ask = os.environ['ACTIONS_ID_TOKEN_REQUEST_URL'] + '&audience=wise-downloads'
     with fetch(ask, headers={'Authorization': 'Bearer ' + os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']}) as r:
-        return {'Authorization': 'Bearer ' + json.load(r)['value'], 'User-Agent': 'aerium-upload'}
+        return {'Authorization': 'Bearer ' + json.load(r)['value'], 'User-Agent': 'wise-upload'}
 
 
 def call(step, body):

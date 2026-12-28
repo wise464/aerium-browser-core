@@ -9,9 +9,9 @@ import java.util.List;
  * fork 侧在 bridge/ 里提供实现，api/ 里的 wise UI 只依赖本接口。
  *
  * 实现须知：
- *  - 对照 Aerium 的 api/ 现有类，优先复用其方法名与参数形态，别另起一套 tab 模型
+ *  - 对照 WISE 的 api/ 现有类，优先复用其方法名与参数形态，别另起一套 tab 模型
  *  - 所有回调切回主线程再刷 UI（现有 postUpdateUi 假设主线程）
- *  - 扩展相关方法走 Aerium 自带的 CWS / uBO Lite 通道，不要重新实现 WebExtension 引擎
+ *  - 扩展相关方法走 WISE 自带的 CWS / uBO Lite 通道，不要重新实现 WebExtension 引擎
  *  - 本文件不含 org.mozilla.geckoview 引用，也不含 Chromium 内部符号，避免编译期耦合
  */
 public interface WiseEngineBridge {
@@ -65,7 +65,7 @@ public interface WiseEngineBridge {
 
     /* ---------- 扩展（替代 WebExtensionController） ---------- */
 
-    /** 打开 Chrome Web Store（Aerium 会自动切桌面布局）。 */
+    /** 打开 Chrome Web Store（WISE 会自动切桌面布局）。 */
     void openExtensionStore();
 
     /** 已安装扩展摘要；ExtensionMenu 展示框的数据源。 */

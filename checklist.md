@@ -23,7 +23,7 @@
 - [ ] `bash termux/customize.sh` 审计，核对命中清单
 - [ ] `bash termux/customize.sh --apply` 执行替换+UI 拷贝+push
 - [ ] 包名为 `com.wise.browser`，应用名为 `wise浏览器`
-- [ ] 图标换成你给的收集图标，无 Aerium logo 残留
+- [ ] 图标换成你给的收集图标，无 WISE logo 残留
 - [ ] 自签名 keystore，未复用官方证书
 - [ ] `bash apply.sh` 验证 patches/ 仍可应用
 - [ ] 公开仓库 + 发布说明带 commit hash（GPLv3 义务）

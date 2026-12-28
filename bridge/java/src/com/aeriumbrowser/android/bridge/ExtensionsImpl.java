@@ -1,15 +1,15 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import android.app.Activity;
 
 import androidx.appcompat.app.AlertDialog;
 
-import com.aeriumbrowser.android.api.ExtensionInfo;
-import com.aeriumbrowser.android.api.ExtensionsApi;
-import com.aeriumbrowser.android.api.Subscription;
+import com.wise.browser.api.ExtensionInfo;
+import com.wise.browser.api.ExtensionsApi;
+import com.wise.browser.api.Subscription;
 
 import org.jni_zero.CalledByNative;
 import org.jni_zero.JniType;
@@ -80,7 +80,7 @@ final class ExtensionsImpl implements ExtensionsApi {
     @Override
     public void openOptions(String id) {
         String url = ExtensionsImplJni.get().optionsUrl(profile(), id);
-        if (!url.isEmpty()) Aerium.core().tabs().launch(url);
+        if (!url.isEmpty()) WISE.core().tabs().launch(url);
     }
 
     @Override

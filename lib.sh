@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 SCRIPT_DIR=$(realpath "$(dirname "$0")")
@@ -16,7 +16,7 @@ sign_apk() {
     local signer
     signer=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -n1)
     if [ -z "$signer" ]; then
-        echo "[aerium] FATAL: apksigner not found under $ANDROID_HOME/build-tools" >&2
+        echo "[wise] FATAL: apksigner not found under $ANDROID_HOME/build-tools" >&2
         exit 1
     fi
     (
@@ -31,7 +31,7 @@ sign_bundle() {
     local signer
     signer=$(command -v jarsigner || true)
     if [ -z "$signer" ]; then
-        echo "[aerium] FATAL: jarsigner not found" >&2
+        echo "[wise] FATAL: jarsigner not found" >&2
         exit 1
     fi
     cp "$1" "$2"
@@ -43,7 +43,7 @@ sign_bundle() {
         "$signer" -verify "$2" | grep -q 'jar verified'
     ) || {
         rm -f "$2"
-        echo "[aerium] FATAL: the bundle could not be signed" >&2
+        echo "[wise] FATAL: the bundle could not be signed" >&2
         exit 1
     }
 }

@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Network
@@ -66,12 +66,12 @@ jobs:
           URL: ${{ inputs.apk_url }}
         run: |
           mkdir -p release
-          curl -sSfL -o release/aerium-published.apk "$URL"
+          curl -sSfL -o release/wise-published.apk "$URL"
       - name: Download the APK
         if: ${{ inputs.apk_url == '' }}
         uses: actions/download-artifact@v5
         with:
-          name: aerium-full-x64
+          name: wise-full-x64
           path: release
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
@@ -80,7 +80,7 @@ jobs:
           mkdir -p out
           cat > network.sh <<'EOF'
           set -x
-          apk=$(ls release/aerium-*.apk | grep -v mapping | head -n1)
+          apk=$(ls release/wise-*.apk | grep -v mapping | head -n1)
           aapt2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -n1)
           pkg=$("$aapt2" dump badging "$apk" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
           adb install -r -g "$apk" > out/install.txt 2>&1

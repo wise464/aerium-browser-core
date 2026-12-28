@@ -1,7 +1,7 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import android.content.Context;
 import android.view.View;
@@ -9,10 +9,10 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
-import com.aeriumbrowser.android.api.AeriumCore;
-import com.aeriumbrowser.android.api.Slot;
-import com.aeriumbrowser.android.api.SurfaceFactory;
-import com.aeriumbrowser.android.api.SurfaceHost;
+import com.wise.browser.api.WISECore;
+import com.wise.browser.api.Slot;
+import com.wise.browser.api.SurfaceFactory;
+import com.wise.browser.api.SurfaceHost;
 
 import org.chromium.chrome.browser.tab.Tab;
 
@@ -28,7 +28,7 @@ public final class InlineSurface implements SurfaceHost {
 
     public static void insertBefore(@Nullable View anchor, Tab tab, Slot slot) {
         if (anchor == null || !(anchor.getParent() instanceof ViewGroup parent)) return;
-        SurfaceFactory factory = AeriumUi.surface(slot);
+        SurfaceFactory factory = WISEUi.surface(slot);
         if (factory == null) return;
         InlineSurface host = new InlineSurface(anchor.getContext(), tab.getId());
         View view = factory.create(anchor.getContext(), host);
@@ -42,8 +42,8 @@ public final class InlineSurface implements SurfaceHost {
     }
 
     @Override
-    public AeriumCore core() {
-        return Aerium.core();
+    public WISECore core() {
+        return WISE.core();
     }
 
     @Override

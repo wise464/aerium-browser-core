@@ -41,12 +41,12 @@ jobs:
           stalled=0
 
           checkpoint_pattern() {
-            if [ "$1" = full ]; then echo 'build-artifact-aerium(-arm64)?(-b)?'
+            if [ "$1" = full ]; then echo 'build-artifact-wise(-arm64)?(-b)?'
             else echo 'build-artifact-android(-arm64)?(-b)?'; fi
           }
 
           error_marker_pattern() {
-            if [ "$1" = full ]; then echo 'build-error-aerium(-arm64)?'
+            if [ "$1" = full ]; then echo 'build-error-wise(-arm64)?'
             else echo 'build-error-android(-arm64)?'; fi
           }
 

@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 import argparse
@@ -102,7 +102,7 @@ def main():
         with open(args.known[0], "w", encoding="utf-8") as f:
             for key in sorted(found):
                 f.write(key + "\n")
-        print("[aerium] google scan: %d known entries written" % len(found))
+        print("[wise] google scan: %d known entries written" % len(found))
         return 0
 
     known = set()
@@ -112,7 +112,7 @@ def main():
                 known.update(line.strip() for line in f if line.strip())
     new = sorted(k for k in found if k not in known)
 
-    lines = ["[aerium] google scan: %d new of %d" % (len(new), len(found))]
+    lines = ["[wise] google scan: %d new of %d" % (len(new), len(found))]
     for key in new:
         lines.append("  NEW %s | %s" % (key, found[key]))
     print("\n".join(lines))

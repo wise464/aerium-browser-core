@@ -1,12 +1,12 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.api;
+package com.wise.browser.api;
 
 public interface SurfaceHost {
     int NO_TAB = -1;
 
-    AeriumCore core();
+    WISECore core();
 
     int tabId();
 

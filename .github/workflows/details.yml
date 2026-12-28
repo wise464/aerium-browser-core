@@ -1,4 +1,4 @@
-# Copyright 2026 Aerium Browser
+# Copyright 2026 WISE Browser
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Details
@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
-            --jq '.artifacts[] | select(.name | startswith("build-error-aerium")) | .name' | head -n 1)
+            --jq '.artifacts[] | select(.name | startswith("build-error-wise")) | .name' | head -n 1)
           if [ -z "$name" ]; then
             echo "found=false" >> "$GITHUB_OUTPUT"
             exit 0

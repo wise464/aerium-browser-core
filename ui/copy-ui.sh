@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # 把现有 GeckoView 版工程里「零 GeckoView 依赖」的 UI 类与资源，
-# 拷进 Aerium fork 的建议位置。只拷贝，不改动任何源码。
+# 拷进 WISE fork 的建议位置。只拷贝，不改动任何源码。
 #
 # 用法（在 fork 仓库根目录）：
 #   bash ui/copy-ui.sh /data/data/com.termux/files/home/GeckoBrowser
@@ -34,4 +34,4 @@ echo
 echo "注意："
 echo "  · BrowserTab.java 未拷（含 GeckoSession 字段），按 REUSE.md 微调后自行加入"
 echo "  · 这些类里的 cb.onAction / mCb 回调需改接 bridge 实现，见 WiseEngineBridge.java"
-echo "  · 图标同时满足「换掉 Aerium 商标图标」要求，仍需核对 NOTICE"
+echo "  · 图标同时满足「换掉 WISE 商标图标」要求，仍需核对 NOTICE"

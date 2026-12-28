@@ -1,0 +1,96 @@
+# Copyright 2026 Aerium Browser
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: upstream-watch
+
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compare chromium.pin with the newest Android stable
+        id: watch
+        run: |
+          set -euo pipefail
+          PINNED=$(tr -d '[:space:]' < chromium.pin)
+          LATEST=$(curl -fsSL 'https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Android&num=1' \
+            | jq -r '.[0].version')
+          echo "Pinned $PINNED, newest Android stable $LATEST"
+          case "$LATEST" in
+            ''|null|*[!0-9.]*) echo "Could not read the newest version."; exit 1 ;;
+          esac
+          if [ "$(printf '%s\n%s\n' "$PINNED" "$LATEST" | sort -V | tail -n1)" = "$PINNED" ]; then
+            echo "Up to date."
+            exit 0
+          fi
+          echo "pinned=$PINNED" >> "$GITHUB_OUTPUT"
+          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the Aerium layer
+        if: steps.watch.outputs.latest != ''
+        uses: actions/checkout@v5
+        with:
+          repository: aerium-browser/aerium-browser-ui
+          ssh-key: ${{ secrets.AERIUM_UI_KEY }}
+          path: ui
+          persist-credentials: false
+
+      - name: Try the patches on the new version
+        if: steps.watch.outputs.latest != ''
+        env:
+          LATEST: ${{ steps.watch.outputs.latest }}
+        run: |
+          python3 tools/dryrun.py --version "$LATEST" --markdown dryrun.md \
+            patches --hide ui/engine/patches || true
+
+      - name: Look for Google leftovers in the new version
+        if: steps.watch.outputs.latest != ''
+        env:
+          PINNED: ${{ steps.watch.outputs.pinned }}
+          LATEST: ${{ steps.watch.outputs.latest }}
+        run: |
+          python3 tools/leftovers.py --from "$PINNED" --to "$LATEST" --markdown leftovers.md || true
+
+      - name: Report the new version
+        if: steps.watch.outputs.latest != ''
+        env:
+          PINNED: ${{ steps.watch.outputs.pinned }}
+          LATEST: ${{ steps.watch.outputs.latest }}
+        run: |
+          set -euo pipefail
+          {
+            echo "# Chromium $LATEST is out"
+            echo
+            echo "Android stable moved from $PINNED to $LATEST."
+            echo
+            echo "To update, set \`chromium.pin\` to $LATEST, regenerate the patch series against it and run the Build workflow."
+            echo
+            if [ -s dryrun.md ]; then
+              cat dryrun.md
+            else
+              echo "The dry run did not finish."
+            fi
+            echo
+            if [ -s leftovers.md ]; then
+              head -c 50000 leftovers.md
+            else
+              echo "The leftover scan did not finish."
+            fi
+            echo
+            echo "Release notes: https://chromereleases.googleblog.com/"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Chromium $LATEST is out::Aerium is still on $PINNED."
+          exit 1

@@ -22,7 +22,7 @@
 | `UiKit.java` | 29 | 统一色值/圆角令牌 | 原样可用 |
 | `BrowserTab.java` | 39 | 标签数据模型 | **需微调**：去掉 `GeckoSession` 字段，换成 fork 的 tab 句柄 |
 
-另：`res/drawable/*.xml`（44 个线性图标与玻璃底）、`res/values/`、`res/mipmap-*/ic_launcher.png` 全部可复用，正好满足「换掉 Aerium 商标图标」的要求。
+另：`res/drawable/*.xml`（44 个线性图标与玻璃底）、`res/values/`、`res/mipmap-*/ic_launcher.png` 全部可复用，正好满足「换掉 WISE 商标图标」的要求。
 
 ## B. 必须重写（6 个，约 2900 行）
 
@@ -37,11 +37,11 @@
 
 ## 接线方式
 
-不要把这些类硬塞进 Chromium 的 C++ 层。Aerium 的 `api/` 是「应用层接口」、`bridge/` 是引擎侧实现，做法是：
+不要把这些类硬塞进 Chromium 的 C++ 层。WISE 的 `api/` 是「应用层接口」、`bridge/` 是引擎侧实现，做法是：
 
 1. 把 A 组源码放到 fork 的 `api/` 对应 Java 包下（包名从 `com.wise.browser` 保持不变即可）
 2. 实现 `ui/WiseEngineBridge.java` 定义的接口，由 `bridge/` 侧提供真实实现
 3. B 组逐类改写成调用 bridge，不再 import `org.mozilla.geckoview`
 4. `checklist.md` 逐项验收
 
-**注意**：本沙盒无法取得 Aerium `api/`、`bridge/` 的完整源码，所以接口是**契约骨架**，不是已编译通过的 adapter。到 fork 里先读 `api/` 现有类，再按同名方法对接，别凭猜测改 C++。
+**注意**：本沙盒无法取得 WISE `api/`、`bridge/` 的完整源码，所以接口是**契约骨架**，不是已编译通过的 adapter。到 fork 里先读 `api/` 现有类，再按同名方法对接，别凭猜测改 C++。

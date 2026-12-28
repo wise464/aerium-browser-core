@@ -1,7 +1,7 @@
-// Copyright 2026 Aerium Browser
+// Copyright 2026 WISE Browser
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.aeriumbrowser.android.bridge;
+package com.wise.browser.bridge;
 
 import android.app.Activity;
 import android.content.Context;
@@ -9,10 +9,10 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
-import com.aeriumbrowser.android.api.MenuHost;
-import com.aeriumbrowser.android.api.MenuItem;
-import com.aeriumbrowser.android.api.Slot;
-import com.aeriumbrowser.android.api.SurfaceFactory;
+import com.wise.browser.api.MenuHost;
+import com.wise.browser.api.MenuItem;
+import com.wise.browser.api.Slot;
+import com.wise.browser.api.SurfaceFactory;
 
 import org.chromium.base.ContextUtils;
 import org.chromium.chrome.browser.app.ChromeActivity;
@@ -53,7 +53,7 @@ public final class MenuSurface implements AppMenuSheet.Presenter {
             Context context, ModelList items, AppMenuSheet.Host host) {
         boolean overview = holds(sOverviewMenu, items);
         if (!overview && !holds(sPageMenu, items)) return null;
-        SurfaceFactory factory = AeriumUi.surface(Slot.MENU);
+        SurfaceFactory factory = WISEUi.surface(Slot.MENU);
         Activity activity = ContextUtils.activityFromContext(context);
         if (factory == null || activity == null || activity.isFinishing()) return null;
         Tab tab = activity instanceof ChromeActivity chrome ? chrome.getActivityTab() : null;
